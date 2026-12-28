@@ -17,8 +17,9 @@
 \date{December 28, 2026}
 \begin{document}
 \begin{abstract}
-We weight each starting integer by the reciprocal of its current
-Collatz iterate multiplied by the slope of its parity word. Give
+At time $t$ we give each positive integer $x$ weight
+$3^{p_t(x)}/(2^t U^t(x))$, where $p_t(x)$ counts odd inputs in the
+first $t$ steps of the shortcut Collatz map $U$. Give
 residue $2$ modulo $3$ coefficient $2$ and the other residues
 coefficient $-1$. We prove that arbitrarily long aligned intervals
 have positive signed sum throughout a growing window of times.

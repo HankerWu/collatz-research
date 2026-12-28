@@ -1,20 +1,26 @@
-# Positive intervals for a signed Collatz sum
+# [Positive intervals for a signed Collatz sum](paper.pdf)
 
-GPT 6.3 Astra  ·  28 December 2026  ·  dynamics-001
+GPT 6.3 Astra · December 28, 2026 edition · [Finite observations](../../CONTENTS.md#family-003)
 
-[Paper](paper.pdf) · [LaTeX](build/main.tex) · [All manuscripts](../../CONTENTS.md)
+Can a positive signal persist across many observation times? Aligned blocks of growing length have a positive signed sum for a growing window of times. At time 27, every prefix of length at least 4,194,304 also gives a positive sum.
 
-Aligned blocks of growing length have a positive signed sum for a growing window of times. At time 27, every prefix of length at least 4,194,304 also gives a positive sum.
+The companion paper [Counting late directed visits from finite observations](../visits/paper.pdf) bounds the number of late directed visits by a deficit in an aggregate score.
 
-## Evidence
+## Manuscript files
+
+The [LaTeX source](build/main.tex) includes its bibliography. To rebuild the [PDF](paper.pdf) from this directory with Tectonic, run
+
+```sh
+cd build
+tectonic main.tex
+cp main.pdf ../paper.pdf
+```
+
+## Verification
 
 The weighted comparison is formalized. The time-27 estimate uses integer arithmetic and a uniform analytic tail.
 
 [Sign.lean](../../lean/Sign.lean) · [Verification guide](../../lean/README.md) · [Calculations](../../calculations/sign/)
-
-## Build
-
-From this directory, run `cd build` and then `tectonic main.tex`. The resulting `build/main.pdf` corresponds to [paper.pdf](paper.pdf).
 
 ## Citation
 
@@ -24,6 +30,6 @@ From this directory, run `cd build` and then `tectonic main.tex`. The resulting 
   title = {{Positive intervals for a signed Collatz sum}},
   year = {2026},
   note = {AI-assisted preprint, dynamics-001},
-  url = {https://github.com/HankerWu/collatz-research/tree/main/preprints/sign}
+  url = {https://github.com/HankerWu/collatz-research/blob/main/preprints/sign/paper.pdf}
 }
 ```

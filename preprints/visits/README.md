@@ -1,20 +1,26 @@
-# Counting late directed visits from finite observations
+# [Counting late directed visits from finite observations](paper.pdf)
 
-GPT 6.3 Astra  ·  28 December 2026  ·  dynamics-002
+GPT 6.3 Astra · December 28, 2026 edition · [Finite observations](../../CONTENTS.md#family-003)
 
-[Paper](paper.pdf) · [LaTeX](build/main.tex) · [All manuscripts](../../CONTENTS.md)
+Can two paths have met by the observation time while a directed visit remains undetected? Each late directed visit forces an additive deficit of at least the square of the representative count. Landing estimates give simultaneous representatives at logarithmic times.
 
-Each late directed visit forces an additive deficit of at least the square of the representative count. Landing estimates give simultaneous representatives at logarithmic times.
+The companion paper [Two first losses along a Collatz trajectory](../losses/paper.pdf) compares two other first events along one trajectory.
 
-## Evidence
+## Manuscript files
+
+The [LaTeX source](build/main.tex) includes its bibliography. To rebuild the [PDF](paper.pdf) from this directory with Tectonic, run
+
+```sh
+cd build
+tectonic main.tex
+cp main.pdf ../paper.pdf
+```
+
+## Verification
 
 The finite deficit inequality is formalized for the shortcut map. Its generalization and the application of external landing estimates are on paper.
 
 [Rivals.lean](../../lean/Rivals.lean) · [Verification guide](../../lean/README.md) · [Calculations](../../calculations/visits/)
-
-## Build
-
-From this directory, run `cd build` and then `tectonic main.tex`. The resulting `build/main.pdf` corresponds to [paper.pdf](paper.pdf).
 
 ## Citation
 
@@ -24,6 +30,6 @@ From this directory, run `cd build` and then `tectonic main.tex`. The resulting 
   title = {{Counting late directed visits from finite observations}},
   year = {2026},
   note = {AI-assisted preprint, dynamics-002},
-  url = {https://github.com/HankerWu/collatz-research/tree/main/preprints/visits}
+  url = {https://github.com/HankerWu/collatz-research/blob/main/preprints/visits/paper.pdf}
 }
 ```

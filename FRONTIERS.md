@@ -4,7 +4,7 @@ This guide gives precise examples from the accompanying [archival source](lean/e
 
 ## Where do paths meet?
 
-Let $U(2m)=m$, $U(2m+1)=3m+2$. For an invariant set $E$ and an integer $B$, take the distinct points $y$ reached in one step from $[0,B]$ such that $y$ belongs to $E$ and all its future iterates, including $y$ itself, are above $B$. The [forest theorem](lean/excerpts/FromLastExit.lean) gives at least as many mutually unreachable roots $v$ with
+Let $U(2m)=m$, $U(2m+1)=3m+2$. Let $E$ satisfy $x\in E\iff U(x)\in E$ for every nonnegative integer $x$. For a nonnegative integer $B$, take the distinct points $y$ reached in one step from $[0,B]$ such that $y$ belongs to $E$ and all its future iterates, including $y$ itself, are above $B$. The [forest theorem](lean/excerpts/FromLastExit.lean) gives at least as many mutually unreachable roots $v$ with
 
 $$2B<v\le 64B+22,\qquad \gcd(v,6)=1.$$
 
