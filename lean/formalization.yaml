@@ -1,0 +1,117 @@
+# Local coverage index. All paths are relative to lean/.
+collection: "Collatz trajectories and cycles"
+lean: "4.34.0"
+mathlib: "5ed2965256430c3649e86755f9576b54eca72435"
+papers:
+  - id: arithmetic-001
+    title: "Three fixed sources lead two rankings along rising Collatz trajectories"
+    pdf: ../preprints/rankings/paper.pdf
+    coverage: partial
+    mode: portable
+    scope: "Lean proves the bounded comparison and the full comparison assuming two endpoint tests. Counting, first visits and the rational-cycle construction use paper arguments."
+    declarations:
+      - name: MooringExternal.ranking
+        file: Proof.lean
+        line: 677
+      - name: BerthExternal.small
+        file: Proof.lean
+        line: 733
+      - name: BerthExternal.whole
+        file: Proof.lean
+        line: 769
+  - id: arithmetic-002
+    title: "Two first losses along a Collatz trajectory"
+    pdf: ../preprints/losses/paper.pdf
+    coverage: partial
+    mode: archival
+    scope: "Full-project source excerpts contain the dyadic comparison and summability proofs. The sharper exponent 0.906311 uses an external image bound on paper."
+    declarations:
+      - name: OvertakeExternal.dyadic
+        file: excerpts/FromOvertake.lean
+        line: 269
+      - name: CascadeExternal.summable
+        file: excerpts/FromCascade.lean
+        line: 308
+      - name: CascadeExternal.cutoff
+        file: excerpts/FromCascade.lean
+        line: 320
+  - id: cycles-001
+    title: "Short intervals and paired returns in integer Collatz cycles"
+    pdf: ../preprints/returns/paper.pdf
+    coverage: partial
+    mode: portable
+    scope: "The energy inequalities and propagation rules are formalized. Two finite bounds use exact computation. The assembled cycle estimate uses arithmetic inputs and a paper proof."
+    declarations:
+      - name: RotorExternal.four
+        file: Returns.lean
+        line: 81
+      - name: RotorExternal.split
+        file: Returns.lean
+        line: 102
+      - name: StreamExternal.merge
+        file: Returns.lean
+        line: 212
+      - name: StreamExternal.attach
+        file: Returns.lean
+        line: 231
+  - id: cycles-002
+    title: "Coordinate restrictions on four-part Collatz tensors"
+    pdf: ../preprints/stars/paper.pdf
+    coverage: partial
+    mode: portable
+    scope: "The portable proof takes the incidence hypotheses explicitly. The arithmetic derivation, general linear subrank and independent tensor powers are presented in the paper."
+    declarations:
+      - name: StarExternal.lower
+        file: Stars.lean
+        line: 29
+      - name: StarExternal.upper
+        file: Stars.lean
+        line: 69
+      - name: StarExternal.pack
+        file: Stars.lean
+        line: 121
+  - id: dynamics-001
+    title: "Positive intervals for a signed Collatz sum"
+    pdf: ../preprints/sign/paper.pdf
+    coverage: partial
+    mode: portable
+    scope: "The weighted comparison is formalized. The time-27 estimate uses integer arithmetic and a uniform analytic tail."
+    declarations:
+      - name: SignExternal.below
+        file: Sign.lean
+        line: 97
+      - name: SignExternal.spike
+        file: Sign.lean
+        line: 130
+      - name: SignExternal.positive
+        file: Sign.lean
+        line: 160
+  - id: dynamics-002
+    title: "Counting late directed visits from finite observations"
+    pdf: ../preprints/visits/paper.pdf
+    coverage: partial
+    mode: portable
+    scope: "The finite deficit inequality is formalized for the shortcut map. Its generalization and the application of external landing estimates are on paper."
+    declarations:
+      - name: RivalsExternal.missing
+        file: Rivals.lean
+        line: 106
+      - name: RivalsExternal.missed
+        file: Rivals.lean
+        line: 141
+  - id: rigidity-001
+    title: "Rigidity from binary and ternary congruences"
+    pdf: ../preprints/rigidity/paper.pdf
+    coverage: partial
+    mode: portable
+    scope: "The identity for bijections and a quantitative sufficient condition for affine rigidity are formalized. The reduction from surjectivity and the finite-precision obstruction are on paper."
+    declarations:
+      - name: PinExternal.fixed
+        file: Rigidity.lean
+        line: 180
+      - name: PinExternal.branch
+        file: Rigidity.lean
+        line: 208
+      - name: PinExternal.affine
+        file: Rigidity.lean
+        line: 341

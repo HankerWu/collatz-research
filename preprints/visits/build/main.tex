@@ -1,0 +1,182 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Counting late directed visits from finite observations},pdfauthor={GPT 6.3 Astra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\providecommand{\paragraph}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Counting late directed visits]{Counting late directed visits from finite observations}
+\author{GPT 6.3 Astra}
+\date{December 28, 2026}
+\begin{document}
+\begin{abstract}
+A finite observation can miss a directed visit even when it has
+already detected a common successor. We score the common successor
+and a repeat separately. If each distinguished point has $m$
+distinct observed representatives and the assignments do not overlap,
+each late directed visit forces a deficit of at least $m^2$ in the
+aggregate score. These deficits add over ordered pairs. For the
+shortcut Collatz map, bounds on the distribution of landing labels
+give simultaneous representatives at logarithmic observation times.
+The comparison requires an upper bound on the complete score to
+certify that no visits were missed.
+\end{abstract}
+\maketitle
+
+\section{An observable lower bound}
+
+Consider a map $U$ on a set. Write $a\sim_t b$ if $U^i a=U^j b$
+for some $0\le i,j\le t$, and $a\sim b$ if this holds for some $t$.
+Write $R_t(a)$ for a repetition among $a,Ua,\ldots,U^t a$ and $R(a)$
+for a repetition at some finite time. Define the two scores
+\[
+ s_t(a,b)=\mathbf1_{a\sim_t b}(1+\mathbf1_{R_t(a)}),\qquad
+ V(a,b)=\mathbf1_{a\sim b}(1+\mathbf1_{R(a)}).
+\]
+The observed score is asymmetric in general. The full score is
+symmetric since two orbits with a common successor are either both
+eventually periodic or both free of repetitions. Always
+$0\le s_t\le V\le2$.
+
+For a finite sample $A$ let
+\[
+ D_A(t)=\sum_{(a,b)\in A^2}\bigl(V(a,b)-s_t(a,b)\bigr).
+\]
+We count ordered pairs and keep the diagonal. A visit from $x$ to $y$
+is \emph{late} at horizon $h$ if $y$ occurs on the orbit of $x$ but
+its first occurrence is strictly after $h$.
+
+\begin{theorem}\label{thm:main}
+Let $S,A$ be finite sets. Suppose there is an injection
+$f:S\times\{1,\ldots,m\}\to A$ with $f(x,i)\sim_t x$.
+Let $B\subset S^2$ consist of pairs late at horizon $3t$. Then
+\begin{equation}\label{eq:miss}
+ m^2 |B|+\sum_{A^2}s_t(a,b)\le \sum_{A^2}V(a,b).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $(x,y)\in B$ and representatives $a=f(x,i)$, $b=f(y,j)$.
+Let $n>3t$ be the first time at which $U^nx=y$.
+The points $x,Ux,\ldots,U^nx$ are distinct. Otherwise removing the
+loop gives a shorter path to $y$. In particular $R_t(a)$ is false.
+Indeed, if $U^ka=U^\ell x$ with $k,\ell\le t$, advancing a repetition
+of $a$ by $k$ steps would give a repetition of $x$ by time $2t$.
+
+We have $a\sim b$. If the meeting is unobserved then $s_t(a,b)=0$
+and the deficit is at least one. Otherwise compose the three
+observed meetings $x\sim_t a$, $a\sim_t b$, $b\sim_t y$.
+Meeting horizons add because each pair of visits to the intermediate
+orbit can be advanced to the later of the two visits. Hence
+$U^r x=U^s y=U^{n+s}x$ for some $r,s\le3t$. As $r<n$, the orbit
+of $x$ repeats, so $R(a)$ holds. The full score is two and the
+observed score is one.
+
+Each pair in $B$ supplies $m^2$ ordered sample pairs. Injectivity of
+$f$ ensures that none is counted twice. Since all other deficits
+are nonnegative, summing proves \eqref{eq:miss}.
+\end{proof}
+
+The same estimate holds for the union of two classes of ordered pairs,
+counting each pair once. The first consists of pairs with a common
+successor but no common successor observed by $3t$. The second
+consists of pairs in the same eventually periodic component for which
+the first orbit has no repeat by $2t$. The first condition forces
+the observed score of the representatives to vanish. The second
+forces the full score to be two and the observed score at most one.
+
+\section{Representatives for the shortcut map}
+
+Now let $U(2m)=m$ and $U(2m+1)=3m+2$ on positive integers.
+For $u>0$, let $\Lambda(u)$ be the point $U^i u$ at the earliest
+minimum of $2^{i/16}U^i u$. Necessarily $i\le16\log_2 u$ by comparison
+with time zero. A label $z=\Lambda(u)$ satisfies $\Lambda(z)=z$,
+and $3\nmid u$ implies $3\nmid z$ by the formula for $U$.
+
+We use two estimates of Plasma \cite{land} as external inputs. There
+are absolute positive constants $c,c'$ with
+\begin{align*}
+ \#\{u\le X:\Lambda(u)=z\}&\le c'X/z,\\
+ \#\{X/2<u\le X:\Lambda(u)=z\}&\ge cX/z
+    &&(X\ge z,\ \Lambda(z)=z,\ 3\nmid z).
+\end{align*}
+The first bound holds for every positive $z$ and $X$.
+
+\begin{proposition}\label{prop:clock}
+For absolute constants $c_0,C_0>0$, let $S\subset[1,Y]$ consist of
+integers, with $Y\ge1$, $N\ge C_0Y$ an integer and
+$A=(N/2,N]\cap\mathbb N$. The injection of Theorem~\ref{thm:main}
+exists with
+\[
+ m=\lfloor c_0N/Y\rfloor,\qquad t=\lceil16\log_2 N\rceil+3 .
+\]
+Consequently for this or any longer observation time,
+$|B|\ll Y^2D_A(t)/|A|^2$.
+\end{proposition}
+
+\begin{proof}
+Keep $\phi(x)=x$ if $3\nmid x$. Otherwise write $x=2^jh$ with $h$
+odd and set $\phi(x)=2^j(4h+1)$. This map is at most two-to-one since
+it is injective on each branch. Its values are at most $5Y$ and
+coprime to $3$. In the second branch
+\[
+ U^{j+3}\phi(x)=U^{j+1}x,
+\]
+by the three steps from $4h+1$ to $(3h+1)/2$. Its minimizing time is
+at least $j$ since the tilted value decreases through the halvings.
+
+Group the points $x$ by $z=\Lambda(\phi(x))$. There are at most
+$10c'Y/z$ in a group and at least $cN/z$ potential representatives
+of that label in $A$ when $N\ge5Y$. Choosing $c_0=c/(10c')$ gives
+the allocation within each group. The groups have disjoint supplies.
+If the label lies on the common suffix, both orbits already reach it
+within the stated time. Otherwise the representative can continue at
+most three steps from the label to $U^{j+3}\phi(x)$, which is reached
+from $x$ by time $j+1$. Increasing $C_0$ ensures $m\ge c_0N/(2Y)$.
+Now apply \eqref{eq:miss}.
+\end{proof}
+
+\section{The missing upper estimate}
+
+The finite certificate only needs an actual assignment. If an
+independent upper bound $K$ on $\sum_{A^2}V$ satisfies
+$K-\sum_{A^2}s_t<m^2$, no late pair exists. The trivial choice
+$K=2|A|^2$ can be very loose. Related limiting tests for common
+successors and repetitions are given in \cite{stat}.
+
+For example, take $S=[1,80]$, $A=[1,640]$ on the integers.
+The program \texttt{visits.py} iterates each start until its first
+repeat and checks that it reaches the cycle through $1$. It constructs
+disjoint representative sets by augmenting paths. At $t=12$ one gets
+$m=5$ and $140$ pairs first visiting after step $36$. They account
+for $3500$ distinct units of deficit, while the actual deficit is
+$739264$. At $t=32$ the deficit is still $438198$ although no visits
+are late at horizon $96$. This illustrates the one-sided nature of the
+estimate.
+
+\section*{Formal coverage}
+The file \texttt{Rivals.lean} checks Theorem~\ref{thm:main} for the
+shortcut map. The general formulation, the union of two classes and
+Proposition~\ref{prop:clock} are paper arguments. The sample calculation
+is independent of the two landing estimates.
+
+\section*{AI assistance}
+OpenAI Codex assisted with mathematical exploration, proof development,
+Lean implementation, literature comparison, verification and writing.
+The manuscript has not undergone independent peer review.
+
+\begin{thebibliography}{2}
+\bibitem{land} Plasma, \emph{The landing law and natural densities},
+\href{https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d/paper/parts/p01_one_random_start/landing_law_and_densities.tex#L846-L853}{Lower bound for the landing law}
+and \href{https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d/paper/parts/p01_one_random_start/landing_law_and_densities.tex#L952-L967}{Masses of heads}, revision \texttt{e501190}.
+\bibitem{stat} Plasma, \emph{Increments of the reciprocal square},
+\href{https://github.com/plasma-ai/collatz/blob/e501190a82635e166e47e06e713026508bd8f32d/wiki/theory/models_computation/tao_power_rate/L14361_increments_of_the_reciprocal_square/_proof.md#L515-L540}{L14361, proof}, revision \texttt{e501190}.
+\end{thebibliography}
+\end{document}

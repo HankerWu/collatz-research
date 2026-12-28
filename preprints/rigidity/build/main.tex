@@ -1,0 +1,200 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Rigidity from binary and ternary congruences},pdfauthor={GPT 6.3 Astra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\providecommand{\paragraph}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Binary and ternary congruences]{Rigidity from binary and ternary congruences}
+\author{GPT 6.3 Astra}
+\date{December 28, 2026}
+\begin{document}
+\begin{abstract}
+An odd branch of the form $2m+1\mapsto 3f(m)+2$ can have the
+correct image and the correct parity coding at every binary precision.
+We show that linear growth and ternary continuity at a single point
+then force the usual Collatz branch. Without a surjectivity hypothesis,
+preservation of binary and ternary congruences forces every
+subquadratic map of the nonnegative integers to be affine.
+At fixed ternary precision we give a quantitative obstruction to
+simultaneously small forward and inverse growth.
+\end{abstract}
+\maketitle
+
+\section{Two conditions at different primes}
+
+Throughout, $\mathbb N$ includes zero. Say that $f:\mathbb N\to\mathbb N$
+respects $p$ if it preserves congruence modulo $p^k$ for every $k\ge0$.
+Preservation of congruence for \emph{all} moduli requires that
+$x-y$ divide $f(x)-f(y)$ whenever $x\ne y$. The latter condition has
+a theory of polynomial representation and lifting \cite{cgg}.
+We study the effect of retaining very few moduli but imposing growth
+in the ordinary absolute value.
+
+Consider the family
+\[
+ T_f(2m)=m,\qquad T_f(2m+1)=3f(m)+2 .
+\]
+Surjectivity of $f$ makes the odd image exactly the class $2\bmod 3$.
+If in addition $f$ respects $2$, its reduction on each binary quotient
+is onto and thus bijective. Consequently it preserves the exact
+$2$-adic valuation of differences and is injective on $\mathbb N$.
+For inputs of the same parity, one application of $T_f$ lowers that
+valuation by one. Two distinct inputs therefore first disagree in
+parity at the time equal to the valuation of their difference.
+Equivalently, the first $k$ input parities identify the input class
+modulo $2^k$ bijectively. Conversely this coding property for all $k$
+forces preservation of the exact valuation by $f$, by testing two
+odd inputs.
+
+\begin{theorem}\label{thm:one}
+Suppose that $f$ respects $2$, is onto and satisfies $f(n)\le C(n+1)$.
+Suppose there is a $c\in\mathbb N$ such that for each $j$ some $k$
+satisfies
+\[
+ x\equiv c\pmod {3^k}\quad\Longrightarrow\quad
+ f(x)\equiv f(c)\pmod {3^j}\qquad(x\in\mathbb N).
+\]
+Then $f(n)=n$ for every $n$. In particular $T_f$ is the shortcut
+Collatz map.
+\end{theorem}
+
+\begin{proof}
+Take $C$ to be a positive integer, increasing it if necessary.
+We first show that each $n$ admits an integer $1\le q\le 2C$ with
+\begin{equation}\label{eq:ray}
+ f(n)+cq=f(c)+nq .
+\end{equation}
+For $n\not\equiv c\bmod 3$ choose $J\ge1$ with
+$3^J>f(n)+f(c)+2C(n+c)$. Take $k$ from the continuity assumption
+at precision $J$. We can take $a$ arbitrarily large with
+$2^a\equiv c-n\bmod 3^{k+J}$. Indeed, $4^{3^i}-1$ has ternary
+valuation $i+1$ by induction using the binomial expansion of the cube.
+Since $2$ has order two modulo $3$, its order modulo $3^e$ is
+$2\cdot3^{e-1}$ for $e\ge1$, the number of units.
+
+Take $2^a>\max(f(n),n+1)$. The difference $f(n+2^a)-f(n)$ is
+a nonzero multiple of $2^a$ by the binary quotient argument.
+It cannot be negative, and growth bounds it by $2C\,2^a$.
+Writing it as $q2^a$, continuity gives \eqref{eq:ray} modulo $3^J$.
+Both sides are smaller than this modulus.
+
+For arbitrary $n$ now choose $J$ such that
+$2^J>f(n)+f(c)+2C(n+c)$. The Chinese remainder theorem gives
+$m\equiv n\bmod 2^J$ with $m\equiv c+1\bmod 3$.
+Use the equation for $m$ and its bounded $q$. Reduction modulo $2^J$
+and binary compatibility give \eqref{eq:ray} for $n$, first as a
+congruence and then as an equality.
+
+In particular $f(c)\ge c$ by setting $n=0$. If any distance from $c$
+expands strictly, take such an $n$ minimizing $|f(n)-f(c)|$.
+There exists an $m$ with $f(m)=f(c)+n-c$. Its image distance is
+$|n-c|$, so minimality and \eqref{eq:ray} give $f(m)=f(c)+m-c$.
+Thus $m=n$, a contradiction. The translation $n\mapsto f(c)+n-c$
+is onto only if $f(c)=c$.
+\end{proof}
+
+\section{Mixed differences without surjectivity}
+
+\begin{theorem}\label{thm:two}
+Suppose $f$ respects $2$ and $3$. If for some $N$ one has
+\begin{equation}\label{eq:small}
+ 72 f(y)<r^2\qquad\text{for all integers } r\ge N,\quad 0\le y\le r ,
+\end{equation}
+then $f(x)=f(0)+ax$ with $a\in\mathbb N$. In particular this holds if
+$f(x)=o(x^2)$.
+\end{theorem}
+
+\begin{proof}
+Take $A=2^i$, $B=3^j$, each at least $N$, with $1/3\le A/B\le3$.
+The integer
+\[
+ D(A,B,x)=f(x+A+B)+f(x)-f(x+A)-f(x+B)
+\]
+is divisible by $A$ and $B$, hence by $AB$. Write $h=\min(A,B)$.
+If $x+A+B\le6h$, each of the two sums of two values is strictly less
+than $h^2$ by \eqref{eq:small}. Thus $D=0$.
+
+Induct strongly on $x$, simultaneously over all allowable $A,B$.
+If $A\le B$ and $x\ge A$, use
+\[
+ D(A,B,x)=D(2A,B,x-A)-D(A,B,x-A).
+\]
+If $B<A$ and $x\ge2B$, use
+\[
+ D(A,B,x)=D(A,3B,x-2B)-D(A,B,x-2B)-D(A,B,x-B).
+\]
+The enlarged steps still satisfy the ratio condition. All other
+cases have $x+A+B\le6h$. This proves vanishing everywhere.
+
+Fix one such pair, for example the least powers of $2$ and $3$ at
+least $N+1$. Now $g(x)=f(x+A)-f(x)$ has period $B$. For every $x$
+and every $k$ some nonnegative multiple of $B$ is congruent to $x$
+modulo $2^k$. Thus $g(x)\equiv g(0)\bmod 2^k$ for all $k$.
+The constant increment is divisible by $A$, and a negative increment
+would eventually give a negative value. Write the increment as $aA$.
+The formula for $f$ follows on multiples of $A$ by iteration and then
+everywhere by approximation modulo arbitrarily large powers of $3$.
+
+Finally, a subquadratic map satisfies $72f(y)<y^2$ for all sufficiently
+large $y$. Increasing $N$ absorbs the finitely many smaller values.
+\end{proof}
+
+The function $x\mapsto x^2$ respects both primes. Thus a general
+quadratic growth bound alone would not suffice.
+
+\section{The cost of preserving a fixed ternary precision}
+
+\begin{proposition}
+Let $Q=3^{2^t}$ and $L=2^{t+2}$ for $t\ge1$. Suppose that a
+permutation $\pi$ of $\mathbb N$ respects $2$, satisfies
+$\pi(x)\equiv x\bmod Q$ and moves some point. If
+\[
+ \pi(x)\le C_+ Q(x+1),\qquad \pi^{-1}(x)\le C_- Q(x+1)
+\]
+for every $x$, then $(1+C_+)(1+C_-)\ge1+L$.
+\end{proposition}
+
+\begin{proof}
+Let $m$ be the least moved point. Injectivity gives $\pi(m)>m$.
+Write $\pi(m)=m+uDQ$ with $D$ a power of two and $u$ positive and
+odd. If $m\ge D$, comparison with the fixed point $m-D$ would raise
+the binary valuation of their difference. Thus $m<D$ and $C_+\ge u$.
+If $u\ge L$ this suffices.
+
+Otherwise set $y=m+uD$. Successive squaring gives $Q\equiv1\bmod L$
+and $Q\ge L+1$. Thus $y\equiv\pi(m)\bmod LD$. The inverse preserves
+this binary congruence, so $\pi^{-1}(y)=m+hLD$ with $h\ge0$.
+Reduction modulo $Q$ gives $Lh=u+kQ$. Here $k\ge0$ since $u<Q$,
+and $k\equiv-u\bmod L$, whence $k\ge L-u$.
+Using $y+1\le(u+1)D$ yields $C_-(u+1)\ge L-u$, as required.
+\end{proof}
+
+For a family with bounded $C_+$ the inverse constants must therefore
+grow at least linearly in the ternary precision $2^t$. These estimates
+identify properties of a map. They do not imply that its orbits descend.
+
+\section*{Formal coverage}
+The Lean file \texttt{Rigidity.lean} proves Theorem~\ref{thm:one}
+for bijections and Theorem~\ref{thm:two} under \eqref{eq:small}.
+The finite quotient argument, the asymptotic specialization and the
+quantitative proposition are given here on paper.
+
+\section*{AI assistance}
+OpenAI Codex assisted with mathematical exploration, proof development,
+Lean implementation, literature comparison, verification and writing.
+The manuscript has not undergone independent peer review.
+
+\begin{thebibliography}{1}
+\bibitem{cgg} P. C\'egielski, S. Grigorieff and I. Guessarian,
+\emph{Arithmetical congruence preservation: from finite to infinite},
+\href{https://arxiv.org/abs/1506.00149}{arXiv:1506.00149}, 2015.
+\end{thebibliography}
+\end{document}

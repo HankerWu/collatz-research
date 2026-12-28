@@ -1,0 +1,23 @@
+PASS integer n=7 j=1 target=11 ranks(q,x,t) (2/3,7,1) (8/9,9,3) (1,11,0)
+PASS integer n=7 j=2 target=17 ranks(q,x,t) (4/9,7,2) (16/27,9,4) (2/3,11,1)
+PASS integer n=7 j=3 target=26 ranks(q,x,t) (8/27,7,3) (32/81,9,5) (4/9,11,2)
+PASS integer n=19 j=1 target=29 ranks(q,x,t) (2/3,19,1) (8/9,25,3) (1,29,0)
+PASS integer n=19 j=2 target=44 ranks(q,x,t) (4/9,19,2) (16/27,25,4) (2/3,29,1)
+n=19 k=2 d=2 D=6 gaps=(4, 7, 4, 6, 6, 4) p=617 P=978 ell=40 w=571 e=2 choices=2^334
+  uniform peak < 1839*p^2, all-tail error < 1: False
+  PASS OE floor(10^12 * (m-n,R,max_tail_error)) = 187145297159 1067841370663 826937171706783503
+  word SHA256 72eaf2c81a996b6b06163e48dfa45dda7568a6e8c5c7c53e5c5cf56c518d6291
+  PASS EO floor(10^12 * (m-n,R,max_tail_error)) = 187256928317 1067847583384 827430435261779998
+  word SHA256 cb580371b29b3fb61f658298d3ee4c14db3d1dbf96df13bbd5351dba5f7a5a6f
+n=7 k=3 d=1 D=4 gaps=(4, 4, 7, 5) p=333 P=528 ell=32 w=297 e=6 choices=2^173
+  uniform peak < 107*p^2, all-tail error < 1: False
+  PASS OE floor(10^12 * (m-n,R,max_tail_error)) = 22509414239 1086208995779 437089473060637
+  word SHA256 0b637f9c157e2ebd593d9f11bb08c637cddece22919ead8a81510155c18c84f0
+  PASS EO floor(10^12 * (m-n,R,max_tail_error)) = 23042648656 1086291473991 447443858471499
+  word SHA256 24b58d30afa4a1db0923c1bdd55cd0e020de1557e9706533fd74f89cd4301b70
+n=7 k=3 d=1 D=4 gaps=(4, 4, 7, 5) p=279821 P=443506 ell=60 w=279757 e=22 choices=2^163647
+  uniform peak < 13*p^2, all-tail error < 1: True
+  PASS OE floor(10^12 * (m-n,R,max_tail_error)) = 13662010 1086082962491 265289931059
+  word SHA256 1f501728fedd719972a29b45768d0a035c883bd6337b3dadd5e37842e280234a
+  PASS EO floor(10^12 * (m-n,R,max_tail_error)) = 19557721 1086083877236 379773279035
+  word SHA256 f65771c406023ce43f1a642188b25c722098adc6a3af0e8643410320a29874bc

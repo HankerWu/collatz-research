@@ -1,0 +1,31 @@
+name = "collatzRanking"
+defaultTargets = ["Proof", "Returns", "Rigidity", "Rivals", "Sign", "Stars"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0"
+
+[[lean_lib]]
+name = "RawMap"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_lib]]
+name = "Returns"
+
+[[lean_lib]]
+name = "Rigidity"
+
+[[lean_lib]]
+name = "Rivals"
+
+[[lean_lib]]
+name = "Sign"
+
+[[lean_lib]]
+name = "Stars"

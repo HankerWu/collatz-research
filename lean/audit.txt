@@ -1,0 +1,72 @@
+Lean 4.34.0. Selected axiom reports from the portable build.
+
+Proof.lean
+'MooringExternal.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MooringExternal.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MooringExternal.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MooringExternal.ranking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerthExternal.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerthExternal.whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rigidity.lean
+'PinExternal.Respect' depends on axioms: [propext]
+'PinExternal.AtThree' depends on axioms: [propext]
+'PinExternal.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PinExternal.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PinExternal.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PinExternal.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PinExternal.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PinExternal.box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PinExternal.straighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PinExternal.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Returns.lean
+'RotorExternal.hist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorExternal.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorExternal.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorExternal.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorExternal.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorExternal.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorExternal.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorExternal.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RotorExternal.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StreamExternal.Charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StreamExternal.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StreamExternal.vacant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StreamExternal.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StreamExternal.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StreamExternal.merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StreamExternal.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Rivals.lean
+'RivalsExternal.Seen' does not depend on any axioms
+'RivalsExternal.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RivalsExternal.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RivalsExternal.reverse_seen' does not depend on any axioms
+'RivalsExternal.forget' does not depend on any axioms
+'RivalsExternal.extend_seen' depends on axioms: [propext, Quot.sound]
+'RivalsExternal.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RivalsExternal.fresh' depends on axioms: [propext, Quot.sound]
+'RivalsExternal.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RivalsExternal.missed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Stars.lean
+'StarExternal.Induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarExternal.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarExternal.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarExternal.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Sign.lean
+'SignExternal.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignExternal.spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignExternal.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignExternal.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Kernel replay
+replayed RawMap
+replayed Proof
+replayed Returns
+replayed Rigidity
+replayed Rivals
+replayed Sign
+replayed Stars

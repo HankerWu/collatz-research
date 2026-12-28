@@ -1,0 +1,6 @@
+horizon 1 copies 1 late pairs 763 accounted 763 observed gap 817282
+horizon 2 copies 1 late pairs 575 accounted 575 observed gap 815652
+horizon 3 copies 2 late pairs 415 accounted 1660 observed gap 813169
+horizon 4 copies 2 late pairs 290 accounted 1160 observed gap 810001
+horizon 12 copies 5 late pairs 140 accounted 3500 observed gap 739264
+horizon 32 copies 6 late pairs 0 accounted 0 observed gap 438198

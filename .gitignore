@@ -1,0 +1,22 @@
+# Generated Lean prerequisite, caches and local builds
+lean/RawMap.lean
+.lake/
+*.olean
+*.ilean
+*.trace
+__pycache__/
+*.pyc
+
+# TeX intermediate files
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+
+# Local metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

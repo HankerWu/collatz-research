@@ -1,0 +1,499 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Two first losses along a Collatz trajectory},pdfauthor={GPT 6.3 Astra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\providecommand{\paragraph}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Two first losses]{Two first losses along a Collatz trajectory}
+\author{GPT 6.3 Astra}
+\date{December 28, 2026}
+\begin{document}
+\begin{abstract}
+We compare two ways in which a positive integer can lose its distinguished
+position along a shortcut Collatz trajectory. One records the first point
+reachable from a smaller integer. The other records the first point at
+which the original path loses a comparison of affine slopes, with ties
+settled by the source. Both comparisons allow arbitrarily late arrivals.
+The first loss times agree, including the value infinity, outside
+$O(X^{0.906311})$ sources up to $X$, using a translated image bound of
+Plasma. We also compare the full forward set of $[1,B]$ with the set of
+targets whose globally optimal path starts in $[1,B]$. The reciprocals
+of the cutoffs $B$ at which these sets differ form a convergent series.
+The proof charges a change of optimal source to a disjoint family of
+optimal prefixes. The summability statement and a dyadic comparison with
+exponent $0.9499541$ have been checked in Lean.
+\end{abstract}
+\maketitle
+
+\section{Two orders on arrivals}
+
+On the positive integers let
+\[
+ U(x)=
+ \begin{cases}
+ x/2 & \text{if $x$ is even},\\
+ (3x+1)/2 & \text{if $x$ is odd}.
+ \end{cases}
+\]
+Write $p_i(x)$ for the number of odd terms among $x,Ux,\ldots,U^{i-1}x$,
+with $p_0(x)=0$. Put
+\[
+ q_i(x)=2^i3^{-p_i(x)},\qquad C_i(x)=q_i(x)U^i x-x.
+\]
+On a prescribed parity word of length $i$, the affine map from source
+to endpoint has slope $1/q_i(x)$. The correction $C_i$ starts at zero
+and satisfies
+\begin{equation}\label{loss:charge}
+ C_{i+1}(x)-C_i(x)=
+ \begin{cases}
+ 0 & \text{if $U^i x$ is even},\\
+ q_i(x)/3 & \text{if $U^i x$ is odd}.
+ \end{cases}
+\end{equation}
+In particular $C_i(x)\ge 0$.
+
+An \emph{arrival} at $z$ is a pair $(x,i)$ with $x\ge 1$, $i\ge 0$
+and $U^i x=z$. The \emph{least source} at $z$ is the smallest such $x$.
+The \emph{optimal arrival} minimizes $(q_i(x),x)$ in lexicographic order.
+The zero-step arrival $(z,0)$ competes at every target.
+
+There is a unique optimal arrival. Indeed, a contender with $q_i(x)\le 1$
+satisfies $x\le q_i(x)z\le z$. For a given source, each visit after the
+first appends a positive-length return path at $z$. This path has an odd
+departure, since repeated halving alone cannot return to $z>0$.
+By \eqref{loss:charge} its inverse slope is strictly greater than one.
+Inverse slopes multiply under concatenation, so it suffices to compare
+the first visits from finitely many sources. Different sources are
+distinguished by the second coordinate.
+
+For a source $m$ define
+\begin{align*}
+ H(m)&=\min\{i\ge 0:\ \exists\,y<m,\ r\ge 0,\ U^r y=U^i m\},\\
+ \Omega(m)&=\min\{i\ge 0:\ (m,i)\text{ is not optimal at }U^i m\},
+\end{align*}
+where all sources are positive and $\min\varnothing=+\infty$.
+Only the time on the trajectory of $m$ is minimized. A smaller source
+or a better arrival can follow any common continuation and retain its
+advantage. Thus $H(m)$ and $\Omega(m)$ are the first failures of two
+persistent tests. Write
+\[
+ \mathcal S=\{m\ge 1:H(m)\ne\Omega(m)\}.
+\]
+Membership in $\mathcal S$ is equivalent to disagreement of the tests
+at some finite time. On a prefix ending at time $i$ on which either test
+still holds, one has
+\begin{equation}\label{loss:floor}
+ U^j m\ge m\qquad(0\le j\le i).
+\end{equation}
+For the least-source test, each intermediate point is itself a source
+for $U^i m$. For optimality, each prefix is optimal, so comparison with
+the zero-step arrival gives $q_j(m)\le 1$ and hence
+$U^j m\ge q_j(m)U^j m\ge m$.
+
+First meetings with smaller sources are studied in \cite{loss:meeting}.
+A related comparison at targets of bounded height appears in
+\cite[Section 6]{loss:protected}. We count starting integers and allow
+their entire futures in the comparison.
+
+\begin{theorem}[First losses]\label{loss:split}
+Put $\sigma=0.9499541$ and $\alpha=0.906311$. For sufficiently large
+integers $n$,
+\[
+ \#(\mathcal S\cap[2^n,2^{n+1}))\ll n\,2^{\sigma n}.
+\]
+Using the translated image estimate of \cite{loss:plasma}, one has
+$\#(\mathcal S\cap[1,X])\ll X^\alpha$ for $X\ge 2$.
+\end{theorem}
+
+For a positive integer $B$, define
+\begin{align*}
+ \mathcal F_B&=\{U^i x:1\le x\le B,\ i\ge 0\},\\
+ \mathcal O_B&=\{z:\text{the optimal arrival at $z$ has source at most $B$}\},\\
+ \mathcal E&=\{B\ge 1:\mathcal F_B\ne\mathcal O_B\}.
+\end{align*}
+Always $\mathcal O_B\subseteq\mathcal F_B$. Optimality in this definition
+allows competitors from outside $[1,B]$.
+
+\begin{theorem}[A common cutoff]\label{loss:cutoff}
+The exceptional cutoffs satisfy
+\[
+ \sum_{B\in\mathcal E}\frac1B<\infty.
+\]
+Quantitatively, $\#(\mathcal E\cap[1,X])\ll X^\sigma(1+\log X)^3$.
+With the image estimate of \cite{loss:plasma}, the bound becomes
+$O(X^\alpha(1+\log X))$.
+\end{theorem}
+
+For each $B\notin\mathcal E$ the equality holds simultaneously at
+every target, with no condition on the size of either forward set.
+The passage from Theorem~\ref{loss:split} to Theorem~\ref{loss:cutoff}
+requires control of how many cutoffs one exceptional source can affect.
+
+\section{A finite comparison with unlimited arrival times}
+
+Let $A,K$ be positive integers and assume
+\begin{equation}\label{loss:gap}
+ 0<\delta\le 1/4,\qquad K<\delta A,\qquad
+ |3^d2^{s-t}-1|\ge\delta
+ \quad(1\le d\le K,\ s,t\in\mathbb Z_{\ge 0}).
+\end{equation}
+For $x\le 2A$ and $i\le K$, if $U^j x\ge A$ for $1\le j\le i$, then
+\begin{equation}\label{loss:budget}
+ 0\le C_i(x)\le i.
+\end{equation}
+Indeed $q_0(x)=1$, and under the inductive bound a positive $j<i$
+satisfies $q_j(x)=(x+C_j(x))/U^j x\le 3$. Now use \eqref{loss:charge}.
+
+\begin{lemma}\label{loss:order}
+Suppose $x\le y$, $U^i x=U^r y=z$, $i,r\le K$, $C_i(x)\le K$
+and $K<\delta y$. Then $q_i(x)\le q_r(y)$.
+\end{lemma}
+\begin{proof}
+If $q_i(x)/q_r(y)>1$, this quotient is at least $1+\delta$.
+For unequal odd counts, apply \eqref{loss:gap} to the quotient or its
+reciprocal, choosing the one with a positive exponent of $3$.
+In the reciprocal case use $(1-\delta)^{-1}\ge 1+\delta$.
+Equal odd counts give a power of two. Consequently
+\[
+ K<\delta y\le (q_i(x)-q_r(y))z
+   =x+C_i(x)-y-C_r(y)\le K,
+\]
+a contradiction.
+\end{proof}
+
+Write $P_K(x)=(U^Kx,p_K(x))$, and use $P_K(I)$ for its image on $I$.
+All intervals used as sets of sources contain only their integer points.
+
+\begin{proposition}\label{loss:finite}
+Under \eqref{loss:gap},
+\[
+ \#(\mathcal S\cap[A,2A))\le 3(K+1)\#P_K([1,4A]).
+\]
+\end{proposition}
+\begin{proof}
+For each $m$ under consideration choose a time $i$ at which the tests
+disagree. We distinguish three cases.
+
+\emph{The first $K$ steps stay at or above $A$.}
+Group these sources by $P_K(m)$. Within a group $m+C_K(m)$ is fixed,
+and \eqref{loss:budget} puts all the integers $m$ in an interval
+of length $K$. This gives at most $K+1$ choices, as in the short
+trajectory count in \cite{loss:visits}.
+
+For the remaining sources there is a drop below $A$ by time $K$.
+Equation~\eqref{loss:floor} implies $i<K$.
+
+\emph{The source $m$ is least but the arrival is not optimal.}
+Choose a better arrival $(y,r)$ at $z=U^i m$. Then $y\ge m$, so
+$q_r(y)<q_i(m)$ by the tie rule. Moreover,
+\[
+ y\le q_r(y)z< m+C_i(m)\le m+K.
+\]
+Every point of the competing path is a source for $z$ and hence at
+least $m$. Lemma~\ref{loss:order} applied with $x=m$ forces $r>K$.
+
+\emph{The arrival is optimal but the source $m$ is not least.}
+Among arrivals from $y<m$ take one of shortest length $r$. Every
+positive-time point on this path is at least $m$, since otherwise the
+remaining path would be shorter. Optimality and the tie rule imply
+$q_i(m)<q_r(y)$. If $r\le K$, then \eqref{loss:budget} gives
+$C_r(y)\le K$. Applying Lemma~\ref{loss:order} with the smaller source
+$y$ first gives a contradiction.
+
+In each of the last two cases, group the sources separately by $P_K(y)$.
+We have $1\le y\le 4A$. For a fixed group put $v=U^K y$. The chosen
+arrival supplies a time $t=r-K$ with
+\[
+ U^t v=U^i m,\qquad U^a v\ge A\quad(0\le a\le t).
+\]
+If a second time $u$ in the group satisfied $u\ge t+K$, then the
+trajectory from $U^t v$ would stay at or above $A$ for another $K$
+steps. Together with \eqref{loss:floor} for the first source, this
+would preclude its drop by time $K$. Thus all times in the group
+lie within fewer than $K$ steps of one another. Equal times give
+the same endpoint, which determines $m$ by uniqueness of the least
+source in the second case and of the optimal arrival in the third.
+There are at most $K$ sources per group in each case.
+\end{proof}
+
+\section{The arithmetic inputs}
+
+For clarity, the proof uses the following two estimates. The first
+separates short paths. The second bounds the number of groups in
+Proposition~\ref{loss:finite} and will also control the size of a union
+of optimal paths.
+
+\paragraph{Separation of powers.}
+For all large $K$, the last inequality of \eqref{loss:gap} holds with
+$\delta=K^{-2}$. We use the specialization of the real curve-period
+approximation theorem \cite{loss:period} to the irrational number
+$\theta=\log 3/\log 2$, a quotient of real logarithms of positive
+algebraic numbers. The exponent-two conclusion gives
+$|d\theta-h|\gg d^{-3/2}$ for $d\ge 1$ and integers $h$.
+If $3^d2^{s-t}$ is between $1/2$ and $2$, its distance from one is
+comparable to $|d\theta+s-t|$. Outside that interval the claim is
+immediate. The resulting bound $\gg K^{-3/2}$ suffices.
+
+\paragraph{Images marked by the odd count.}
+For a fixed positive integer $k$ and $0<\rho<1$, the input is
+\begin{equation}\label{loss:mark}
+ \#P_{kL}(I)\ll 2^{\rho L}
+ \quad\text{for every interval $I$ of $2^L$ consecutive positive integers}
+\end{equation}
+for all sufficiently large integers $L$, uniformly in the location of $I$.
+We use two versions.
+\begin{itemize}
+\item The full Lean development gives \eqref{loss:mark} for
+$k=51\,000\,000$ and $\rho=\sigma$, via
+\nolinkurl{Synthesis.Bits.all_clocks}. This image theorem uses the coprime
+$abc$ estimate in \cite{loss:abc}.
+\item Plasma's result \cite{loss:plasma} gives \eqref{loss:mark} for
+some $k$ and some $\rho<\alpha$. These constants need not agree with
+those in the first version.
+\end{itemize}
+The exponent $\alpha$ records the particular input used here. A further
+image estimate in \cite{loss:weighted} gives $\rho<0.905947$ by taking
+odd offset one, translation zero and the single zero correction schedule.
+
+\begin{proof}[Proof of Theorem~\ref{loss:split}]
+Set $A=2^n$, $K=k(n+2)$ and $\delta=K^{-2}$. For large $n$ we have
+$K^3<A$, so \eqref{loss:gap} holds. The interval $[1,4A]$ has exactly
+$2^{n+2}$ integer points. Proposition~\ref{loss:finite} and
+\eqref{loss:mark} give $O(n2^{\rho n})$ exceptions in the shell.
+This gives the stated dyadic bound for $\rho=\sigma$. With $\rho<\alpha$,
+absorb the factor $n$ into $2^{(\alpha-\rho)n}$ and sum geometrically.
+\end{proof}
+
+\section{Which source accounts for a bad cutoff?}
+
+Suppose $B\in\mathcal E$ and choose $z\in\mathcal F_B\setminus\mathcal O_B$.
+Let $a$ be the least source for $z$. We have $a\le B$, and $a$ is the
+least source at every point on the path from $a$ to $z$. Any smaller
+source at an intermediate point could continue to $z$.
+
+The optimal source at $a$ is at most $a$ by the zero-step comparison.
+Follow the path to the first point where the optimal source exceeds $B$.
+Write $(b,j)$ for the optimal arrival at the preceding point and $(y,r)$
+for the optimal arrival at this first point, denoted by $w$. Then
+\begin{equation}\label{loss:cross}
+ a\le b\le B< y,\qquad
+ \Omega(b)=j+1,\qquad
+ B+1\le y\le q_r(y)w\le b+C_{j+1}(b).
+\end{equation}
+Indeed, $(b,j+1)$ is an arrival at $w$ and loses there. At time $j$
+it was optimal. The final inequality compares their inverse slopes.
+
+If $b=a$, then $b$ is still least at $w$ when optimality fails.
+If $b>a$, the source $a$ already beats $b$ in numerical order at time
+$j$, while $(b,j)$ is optimal. In both cases $b\in\mathcal S$.
+This is why the choice of the least source at the original target
+matters.
+
+Assign to each $B\in\mathcal E$ one such $b$. For a fixed assigned
+source $b$, the time $j=\Omega(b)-1$ is determined, even if there are
+many possible original targets. All cutoffs assigned to $b$ lie in
+$[b,b+C_{j+1}(b)-1]$, whence
+\begin{equation}\label{loss:fiber}
+ \sum_{B\ {\rm assigned\ to}\ b}\frac1B\le \frac{C_{j+1}(b)}b.
+\end{equation}
+The right side will be estimated by a sum over the points of the
+optimal prefix of $b$.
+
+\section{Summing over optimal prefixes}
+
+Define
+\[
+ G=\{U^i b:b\in\mathcal S,\ 0\le i<\Omega(b)\}.
+\]
+Every point of $G$ determines both $b$ and $i$ by uniqueness of its
+optimal arrival. By \eqref{loss:floor}, the point is at least $b$.
+
+\begin{lemma}\label{loss:graph}
+If a finite set $D$ is contained in the forward set of a finite set
+$S$, then $\#D\le t\#S+\#U^t(D)$ for every integer $t\ge 0$.
+\end{lemma}
+\begin{proof}
+Choose a path from $S$ to each member of $D$, and let $V$ be the union
+of all path vertices and $S$. Every point of $V\setminus S$ has a
+predecessor in $V$. Hence
+\[
+ \#V-\#S\le\#U(V)\le \#U(D)+\#V-\#D.
+\]
+Apply this one-step estimate to $D,U(D),\ldots,U^{t-1}(D)$.
+\end{proof}
+
+Put $D_n=G\cap[2^n,2^{n+1})$. We may take
+$S=\mathcal S\cap[1,2^{n+1})$ in Lemma~\ref{loss:graph}. For $t=kn$
+the number of images of $D_n$ is bounded by \eqref{loss:mark} on
+the entire shell, since forgetting the odd count cannot increase
+cardinality. The dyadic part of Theorem~\ref{loss:split} gives the
+crude bound $\#S\ll (1+n)^2 2^{\sigma n}$, and its second part gives
+$\#S\ll 2^{\alpha n}$ with the corresponding image input. Dividing
+the resulting estimates for $\#D_n$ by $2^n$ gives
+\begin{equation}\label{loss:tail}
+ \sum_{v\in D_n}\frac1v\ll
+ \begin{cases}
+ (1+n)^3\,2^{-(1-\sigma)n} & \text{using the Lean image bound},\\
+ (1+n)\,2^{-(1-\alpha)n} & \text{using \cite{loss:plasma}}.
+ \end{cases}
+\end{equation}
+In particular the reciprocal sum of $G$ is finite.
+
+\begin{lemma}\label{loss:spend}
+If $\sum_{i=0}^{j}1/U^i x\le 1$, then
+\[
+ \frac{C_{j+1}(x)}x\le R_j(x):=\frac{C_j(x)+q_j(x)}x
+                  \le \sum_{i=0}^{j}\frac1{U^i x}.
+\]
+\end{lemma}
+\begin{proof}
+The first inequality follows from \eqref{loss:charge}. For the second
+use induction, starting with $R_0(x)=1/x$. Removing the first step gives
+\[
+ R_j(x)=
+ \begin{cases}
+ R_{j-1}(Ux) & \text{if $x$ is even},\\
+ R_{j-1}(Ux)+(1+R_{j-1}(Ux))/(3x) & \text{if $x$ is odd}.
+ \end{cases}
+\]
+The remaining reciprocal sum bounds $R_{j-1}(Ux)$ by induction and
+is at most one, so the increment is at most $1/x$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{loss:cutoff}]
+For all sufficiently large assigned $b$, the points $U^i b$ for
+$0\le i\le j=\Omega(b)-1$ are distinct members of $G\cap[b,\infty)$.
+By \eqref{loss:tail} their reciprocal sum is less than one.
+Lemma~\ref{loss:spend} now bounds the right side of \eqref{loss:fiber}
+by this reciprocal sum. The prefixes for distinct assigned sources are
+disjoint, again by uniqueness of optimal arrivals. Thus the total
+charge for large $b$ is at most $\sum_{v\in G}1/v$. Each of the
+finitely many small assigned sources has a fixed finite charge by
+\eqref{loss:fiber}.
+
+For the quantitative bounds take $X\le B<2X$. Once $X$ is sufficiently
+large, no small assigned source can occur by \eqref{loss:cross}.
+For the remaining sources the estimate just proved gives $C_{j+1}(b)<b$.
+It follows from \eqref{loss:cross} that $X/2<b<2X$. Consequently
+\[
+ \#(\mathcal E\cap[X,2X))\le
+ 2X\sum_{\substack{v\in G\\ v>X/2}}\frac1v.
+\]
+Sum the geometric tails in \eqref{loss:tail} and then sum over dyadic
+intervals up to $X$. This gives both assertions.
+\end{proof}
+
+\section{Consequences and limits}
+
+\begin{corollary}\label{loss:raise}
+There is no infinite strictly increasing sequence of positive integers
+$b_0,b_1,\ldots$ such that, for each $\ell$, some point on the trajectory
+of $b_\ell$ has optimal source at least $b_{\ell+1}$.
+\end{corollary}
+\begin{proof}
+Each such transition puts every integer in $[b_\ell,b_{\ell+1})$ in
+$\mathcal E$. An infinite sequence would make the series of
+Theorem~\ref{loss:cutoff} dominate an entire harmonic tail.
+\end{proof}
+
+One can use this termination property to locate the remaining obstruction
+when optimality is lost first. Suppose $\Omega(a)<H(a)$. Starting at $a$,
+make transitions as in Corollary~\ref{loss:raise}, each time requiring
+the new source $b$ to satisfy $\Omega(b)<H(b)$. At a terminal source
+$b$ set $i=\Omega(b)$ and let $(y,r)$ be optimal at $z=U^i b$. Since
+$b$ is still least, $y\ge b$. Also $i>0$, since a least source at its
+own zero-step endpoint is optimal there.
+
+If $y=b$, then $r<i$, since a later visit from the same source has
+larger inverse slope. This is the first repetition on the trajectory
+of $b$, as every earlier prefix was optimal. If $y>b$, then
+$s=H(y)\le r<\Omega(y)$ because $b$ reaches $z$. When $s=r$, both
+paths are least and optimal on all their strict prefixes. Those prefixes
+cannot intersect by uniqueness of optimal arrivals. This case allows
+$r=0$.
+
+In the remaining case $y>b$ and $s<r$, take the least source $c$
+at $U^s y$. Then $b\le c<y$. If $c>b$, it is least along its path
+to $U^s y$ and has lost optimality there to $y$. This would allow
+a transition from $b$ to $c$ using the target $z$, contradicting
+terminality. Thus $c=b$. Choose $t$ with $U^t b=U^s y$. A time $t<i$
+would give two optimal sources at that point, and $t=i$ would give
+a repeated point on the optimal path from $y$. Hence $t>i$ and
+\[
+ U^{t+r-s-i}z=z.
+\]
+This is a positive return time, with no assertion of minimal period.
+
+In particular, a nontrivial cycle would have a least positive integer
+$m>1$ among all sources eventually entering it. This $m$ need not lie
+on the cycle. It would have $H(m)=+\infty$ and would lose optimality
+at or before its first repetition. The preceding alternatives leave
+open the possibility of a return from the very same source. Even the
+usual cycle gives $H(1)=+\infty$ and $\Omega(1)=2$.
+
+The estimates also allow a source for which both loss times are
+infinite. Equality of the two forward sets at a cutoff gives no bound
+on their size or on the last time needed to enumerate them. Thus the
+results leave open both the exclusion of nontrivial cycles and the
+exclusion of trajectories with no repeated point.
+
+\clearpage
+\section*{Scope of formal verification}
+\begingroup\raggedright
+The Lean declarations \nolinkurl{OvertakeExternal.count} and
+\nolinkurl{OvertakeExternal.dyadic} give Proposition~\ref{loss:finite}
+and the dyadic $\sigma$ bound. The power separation used there is
+\nolinkurl{BendExternal.separate}. The declarations
+\nolinkurl{CascadeExternal.summable} and \nolinkurl{CascadeExternal.cutoff}
+give the reciprocal series and its interpretation as failure of
+set equality. The termination result is \nolinkurl{CascadeExternal.terminate}.
+These declarations were replayed in the Lean kernel in the full project.
+The public excerpts do not include the entire dependency tree. The numerical
+bounds for the number of exceptional cutoffs and the use of
+\cite{loss:plasma} for the exponent $\alpha$ are paper arguments.\par\endgroup
+
+\section*{AI assistance}
+OpenAI Codex assisted with mathematical exploration, proof development,
+Lean implementation, literature comparison, verification and writing.
+The manuscript has not undergone independent peer review.
+
+\begin{thebibliography}{9}
+
+\bibitem{loss:meeting}
+\emph{The first meeting with a smaller Collatz orbit}.
+\href{https://rstation.ai/problems/collatz/papers/178/v1}{rStation, Collatz paper 178, version 1}.
+
+\bibitem{loss:protected}
+\emph{Protected first meetings at gap four in the shortcut Collatz map}.
+\href{https://rstation.ai/problems/collatz/papers/179/v1}{rStation, Collatz paper 179, version 1}.
+
+\bibitem{loss:visits}
+Plasma, \emph{Maximal visit sums in every interval}.
+\href{https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15073_maximal_visit_sums_in_every_interval/_proof.md#L17-L31}{L15073, proof of the short trajectory estimate}.
+
+\bibitem{loss:period}
+OpenAI, \emph{Polynomial approximation and the curve-period subspace theorem}.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/PolynomialApproximation.lean#L14-L15}{\texttt{real\_curve\_period\_approximation}}, Lean source.
+
+\bibitem{loss:abc}
+OpenAI, \emph{abc conjecture}.
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean#L46-L48}{\texttt{abc.variants.lt\_constant\_mul}}, Lean source.
+
+\bibitem{loss:plasma}
+Plasma, \emph{Translated images with two orders}.
+\href{https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/g2_divergence/L15072_translated_images_with_two_orders/_index.md}{L15072, statement}.
+
+\bibitem{loss:weighted}
+Plasma, \emph{Weighted projections of parity windows}.
+\href{https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/g2_divergence/L15440_weighted_projections_of_parity_windows/_index.md}{L15440, statement}.
+
+\end{thebibliography}
+\end{document}

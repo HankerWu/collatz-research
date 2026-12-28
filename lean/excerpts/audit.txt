@@ -1,0 +1,203 @@
+Selected original Lean 4.34.0 audit lines
+Source hashes use LF. The full project and its imports are required for replay.
+
+FromOvertake.lean SHA256 4e5791172b0ee9e4898679b2098200db88304ac3aded1d4274a9e9222f0a41fe
+'OvertakeExternal.Smallest' does not depend on any axioms
+'OvertakeExternal.Split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OvertakeExternal.floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OvertakeExternal.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OvertakeExternal.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OvertakeExternal.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OvertakeExternal.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OvertakeExternal.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OvertakeExternal.Slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OvertakeExternal.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OvertakeExternal.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OvertakeExternal.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OvertakeExternal.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromOvertake | applications audited 13 | replayed
+
+FromCascade.lean SHA256 10db62b3bf3136de4cb7d7decc2d2bef9c9c141ad1a935f7b31666298b460bc8
+'CascadeExternal.Served' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.count_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.Crossed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.Due' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.account' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.finite_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.Raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.terminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.Broken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.rivals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeExternal.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromCascade | applications audited 23 | replayed
+
+FromLastExit.lean SHA256 5028dd61f3d9acbfe318d30d7ec4cc7db78c6f4c731bbd9af8502c00e38c746c
+'LastExitExternal.twig_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastExitExternal.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastExitExternal.exits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastExitExternal.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastExitExternal.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastExitExternal.candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastExitExternal.forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastExitExternal.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromLastExit | applications audited 8 | replayed
+
+FromForks.lean SHA256 d0e7db6207e1c1fb8992f56446152ace26c3c8dccc3b8fd1eea886d008d44c85
+'ForksExternal.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForksExternal.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForksExternal.zone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForksExternal.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForksExternal.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForksExternal.label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForksExternal.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForksExternal.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForksExternal.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForksExternal.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromForks | applications audited 10 | replayed
+
+FromForkHeight.lean SHA256 759f8c06184676e63b03343c43aa6d8cf325967f63e11b6b03525cce1e925302
+'ForkHeightExternal.hop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkHeightExternal.bypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkHeightExternal.replace_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ForkHeightExternal.high_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromForkHeight | applications audited 4 | replayed
+
+FromLex.lean SHA256 e44d6978be5839312e413bd114244e2d82a2ab79861e156433972dfcc386a877
+'LexExternal.code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LexExternal.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LexExternal.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LexExternal.complexity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LexExternal.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LexExternal.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromLex | applications audited 6 | replayed
+
+FromArcs.lean SHA256 4c2be260678dde481725b3d7fb1f517f71cb244b5137fe1c9903c17ac63a0585
+'ArcsExternal.Price' does not depend on any axioms
+'ArcsExternal.Frame' does not depend on any axioms
+'ArcsExternal.Roll' does not depend on any axioms
+'ArcsExternal.roll' depends on axioms: [propext, Quot.sound]
+'ArcsExternal.Cheap' does not depend on any axioms
+'ArcsExternal.turn' depends on axioms: [propext, Quot.sound]
+'ArcsExternal.swap_price' depends on axioms: [propext]
+'ArcsExternal.cap_price' depends on axioms: [propext]
+'ArcsExternal.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcsExternal.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcsExternal.cheap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcsExternal.epoch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcsExternal.Tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcsExternal.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcsExternal.skip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcsExternal.arrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcsExternal.Cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcsExternal.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcsExternal.to_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcsExternal.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ArcsExternal.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromArcs | applications audited 21 | replayed
+
+FromSweep.lean SHA256 ca039258c1547df823c7cb4cd075e74207088b6e517594a3e83bad380bc37831
+'SweepExternal.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExternal.reverse_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExternal.pair_before' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExternal.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExternal.integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExternal.follow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExternal.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExternal.lower_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExternal.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExternal.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExternal.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SweepExternal.every' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromSweep | applications audited 12 | replayed
+
+FromQuartet.lean SHA256 005f8268e2bb949779b82ad7c5c336426434260ccef1f99f545f4d02880583bf
+'QuartetExternal.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.uncancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuartetExternal.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromQuartet | applications audited 18 | replayed
+
+FromOverpass.lean SHA256 d04faf48504e28a5778389dafa304894839bff4a0112aac071974846aeab3c31
+'OverpassExternal.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverpassExternal.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverpassExternal.Pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverpassExternal.stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverpassExternal.binary' depends on axioms: [propext, Quot.sound]
+'OverpassExternal.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverpassExternal.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverpassExternal.different' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverpassExternal.down' depends on axioms: [propext, Quot.sound]
+'OverpassExternal.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverpassExternal.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverpassExternal.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OverpassExternal.crowded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromOverpass | applications audited 13 | replayed
+
+FromParityCost.lean SHA256 69c910925d6709b4c8a7c023e9c52849d22b9af6afb2f5c95f14b2c5ae791151
+'ParityCostExternal.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCostExternal.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCostExternal.Visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCostExternal.Policy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCostExternal.masked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCostExternal.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCostExternal.risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCostExternal.mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCostExternal.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ParityCostExternal.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromParityCost | applications audited 10 | replayed
+
+FromCubic.lean SHA256 05fec19ac44fa811dc7d074d2fd82acdd92034d25c61b11d024976e9503ca734
+'CubicExternal.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExternal.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExternal.cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExternal.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExternal.score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExternal.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExternal.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExternal.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicExternal.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromCubic | applications audited 9 | replayed
+
+FromResonance.lean SHA256 3cc73284ae18bd757f6dd2094abf3dcdb464fc1aee37bda0d67a59993ea9498c
+'ResonanceExternal.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResonanceExternal.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResonanceExternal.squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ResonanceExternal.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromResonance | applications audited 4 | replayed
+
+FromTributaries.lean SHA256 af67ddfee4081217b68bdd546df7f1f8ffd21a9b4774c2fc940f7e408245ffd8
+'TributariesExternal.Grove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TributariesExternal.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TributariesExternal.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TributariesExternal.Port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TributariesExternal.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TributariesExternal.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TributariesExternal.shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TributariesExternal.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS | FromTributaries | applications audited 8 | replayed

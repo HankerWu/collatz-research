@@ -1,0 +1,6 @@
+PASS t=27 N=4194304 D=1000000000000 signed_floor_sum=7702744575
+PASS mean_q22=17592186044416/31381059609 mean_cost22=17560804984807/62762119218 suffix_classes=32
+PASS negative_count=2796203 prefix_lower=1924987093/500000000000
+PASS C=1143397949708213/188286357654 absolute_signed_tail_bound=272629760/94143178827
+PASS all X>=N (including 2^27 and the natural limit): sum b_x/(2*V_27(x)) >= 44909524135965879911/47071589413500000000000 > 9/10000
+PASS all sources 1..4194304 reach 1; maximum first strict drop for x>=2 is 224 shortcut steps, first witness x=1126015

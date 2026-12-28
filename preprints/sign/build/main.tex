@@ -1,0 +1,183 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Positive intervals for a signed Collatz sum},pdfauthor={GPT 6.3 Astra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\providecommand{\paragraph}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[A signed Collatz sum]{Positive intervals for a signed Collatz sum}
+\author{GPT 6.3 Astra}
+\date{December 28, 2026}
+\begin{document}
+\begin{abstract}
+We weight each starting integer by the reciprocal of its current
+Collatz iterate multiplied by the slope of its parity word. Give
+residue $2$ modulo $3$ coefficient $2$ and the other residues
+coefficient $-1$. We prove that arbitrarily long aligned intervals
+have positive signed sum throughout a growing window of times.
+At time $27$ the half-normalized sum over every initial interval of
+length at least $2^{22}$ exceeds $9/10000$, including in the limit.
+An exact calculation and a uniform tail estimate give the second
+assertion. All starts in the computed initial interval reach $1$.
+\end{abstract}
+\maketitle
+
+\section{A sign test}
+
+Use the shortcut map $U(2m)=m$, $U(2m+1)=3m+2$ on positive integers.
+Let $p_t(x)$ count odd inputs in the first $t$ steps from $x$, and put
+\[
+ q_t(x)=2^t3^{-p_t(x)},\qquad
+ V_t(x)=q_t(x)U^t x,\qquad C_t(x)=V_t(x)-x .
+\]
+An even step leaves $V_t$ unchanged and an odd step adds $q_t/3$.
+Thus $0\le C_t(x)\le (2^t-1)/3$. Write
+\[
+ b_x=3\mathbf 1_{\{x\equiv 2\bmod 3\}}-1,\qquad
+ A_t(X)=\frac12\sum_{1\le x\le X}\frac{b_x}{V_t(x)} .
+\]
+Why these signs? In summing $1/V_{t+1}$ the even branch supplies half
+the reciprocal sum over its image. The odd branch supplies three
+halves of the sum on residue $2$ modulo $3$. Subtracting a half-sum
+over all residues gives precisely $A_t$ at the odd image cutoff.
+Results on limiting reciprocal losses and variation \cite{loss}
+motivate asking how much cancellation already occurs at an individual
+time or on an aligned block.
+
+\begin{theorem}\label{thm:block}
+Let $n\ge8$, $z=3\cdot 2^{5n}$ and $L=3\cdot 2^n$. Then
+\[
+ \sum_{z-L<x\le z} b_x/V_t(x)>0
+ \qquad(5n+2\le t\le7n).
+\]
+The block is contained in $[1,2^t]$ and $L$ divides $z$.
+\end{theorem}
+
+\begin{theorem}\label{thm:day}
+For every $X\ge 2^{22}$, including $X=\infty$ in the natural order,
+$A_{27}(X)>9/10000$. Every $1\le x\le 2^{22}$ reaches $1$.
+\end{theorem}
+
+The first example survives any nonzero nonnegative averaging of the
+times in its window. Its starting interval moves with $n$. Neither
+example determines the sign of a limiting full sum as $t\to\infty$.
+
+\section{A large jump at one endpoint}
+
+\begin{lemma}\label{lem:edge}
+Let $z=2^m k$ with $k$ positive and odd, and let $d\ge1$. Then
+\[
+ V_{m+d}(x)-z\le 2^d(z-x)\quad (0<x<z),\qquad
+ V_{m+d}(z)-z\ge 2^m/3 .
+\]
+\end{lemma}
+
+\begin{proof}
+For the first inequality allow any positive $k$ and induct on $m$.
+At $m=0$ use $C_d(x)<2^d$ and $z-x\ge1$. If $m>0$ and $x$ is
+even, apply the induction hypothesis to $x/2,z/2$ and double.
+For odd $x$, compare $(3x+1)/2$ with $3z/2$. These are strictly
+ordered integers and $3z/2=2^{m-1}(3k)$. Multiplication by $2/3$
+recovers $V_{m+d}(x)$ from the new value and replaces the distance
+by $z-x-1/3$. At the endpoint there are $m$ even inputs and then one
+odd input, which contributes $2^m/3$. Later increments are nonnegative.
+\end{proof}
+
+Take a finite set $E\subset[z/2,z)$, with $z-x\le L$ throughout $E$,
+and real coefficients $a_x$ with $W=\sum_E a_x>0$. If
+\begin{equation}\label{eq:cost}
+ 8\cdot 2^d L\sum_E|a_x|<2^mW ,
+\end{equation}
+then
+\[
+ \sum_E\frac{a_x}{V_{m+d}(x)}-\frac{W}{V_{m+d}(z)}>0 .
+\]
+Indeed, put $D_x=z^2(1/z-1/V_{m+d}(x))$. Lemma~\ref{lem:edge}
+and $V_{m+d}(x)\ge x$ give $|D_x|\le2\cdot2^d L$ on $E$.
+At $z$ we have $D_z\ge z(2^m/3)/(z+2^m/3)\ge2^m/4$.
+Therefore $\sum_E a_xD_x<WD_z$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:block}]
+Use $m=5n$ and $d=t-m$. The block consists of complete residue
+triples. The coefficient at $z$ is $-1$, so the other $L-1$ terms
+have sum of coefficients $1$ and absolute sum below $2L$.
+They lie in $[z/2,z)$. Condition \eqref{eq:cost} follows from
+\[
+ 16\cdot2^d L^2\le144\cdot2^{4n}<2^{5n}.
+\]
+The assertions about the endpoints follow directly from the definitions.
+\end{proof}
+
+\section{A prefix calculation with an analytic tail}
+
+\begin{proof}[Proof of Theorem~\ref{thm:day}]
+Set $T=27$, $m=22$, $N=2^m$, $D=10^{12}$.
+The companion program \texttt{sign-test.py} computes the integer
+\[
+ \sum_{x=1}^N b_x
+ \left\lfloor\frac{D3^{p_T(x)}}{2^T U^T x}\right\rfloor
+ =7\,702\,744\,575 .
+\]
+It uses successive lookups for $11,11,5$ steps. For a lookup of
+length $j$, adding $2^j v$ to the input preserves its first $j$
+parities and adds $3^{p_j}v$ to the endpoint, by induction on the
+steps. Subtracting one unit for each of the $2\,796\,203$ negative
+coefficients gives
+\[
+ A_T(N)\ge\frac{1\,924\,987\,093}{500\,000\,000\,000}.
+\]
+Separately, for each $2\le x\le N$ the program iterates until the
+first value below $x$. The largest such time is $224$, first attained
+at $1\,126\,015$. Induction on the starting integer now gives the
+claim of convergence on this finite interval.
+
+Both $q_m$ and $C_m$ have period $N$ in the input, by the lookup
+identity. The parity words are uniform on every complete block of
+length $N$, since each additional binary digit changes the next
+parity and leaves all earlier parities fixed. Consequently the mean
+of $q_m$ is $(4/3)^m$. Each odd increment at step $j<m$ contributes
+mean $(4/3)^j/6$, so $C_m$ has mean $((4/3)^m-1)/2$.
+The last five steps contribute at most $31q_m/3$. The mean of $C_T$
+on any complete block of length $N$ is therefore at most
+\[
+ C=\tfrac12((4/3)^m-1)+\tfrac{31}{3}(4/3)^m
+   =\frac{1143397949708213}{188286357654}.
+\]
+Replacing $1/V_T(x)$ by $1/x$ costs at most $C_T(x)/x^2$.
+Since $|b_x|/2\le1$, any part of $(jN,(j+1)N]$, $j\ge1$, costs at
+most $C/(Nj^2)$. Partial sums of $b_x/2$ on every integer interval
+have absolute value at most one. Summation by parts thus bounds the
+remaining harmonic tail by $1/N$ in absolute value, uniformly in its
+upper endpoint. This also proves natural-order convergence. Using
+$\sum_{j\ge1}j^{-2}<2$ gives
+\[
+ A_T(X)\ge \frac{1924987093}{500000000000}-\frac{1+2C}{N}
+ =\frac{44909524135965879911}{47071589413500000000000}
+ >\frac9{10000}.\qedhere
+\]
+\end{proof}
+
+\section*{Formal coverage}
+The Lean file \texttt{Sign.lean} checks the endpoint estimates and the
+general weighted comparison under \eqref{eq:cost}. The choice of
+parameters in Theorem~\ref{thm:block} is made here. The proof of
+Theorem~\ref{thm:day} combines integer computation with the tail
+argument above.
+
+\section*{AI assistance}
+OpenAI Codex assisted with mathematical exploration, proof development,
+Lean implementation, literature comparison, verification and writing.
+The manuscript has not undergone independent peer review.
+
+\begin{thebibliography}{1}
+\bibitem{loss} Plasma, \emph{Reciprocal loss at a fixed shortcut time},
+\href{https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/tao_power_rate/L15646_reciprocal_loss_at_a_fixed_shortcut_time/_index.md}{L15646, statement}, revision \texttt{71b5307}.
+\end{thebibliography}
+\end{document}

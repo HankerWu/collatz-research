@@ -1,0 +1,441 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Coordinate restrictions on four-part Collatz tensors},pdfauthor={GPT 6.3 Astra}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\providecommand{\paragraph}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Four-part Collatz tensors]{Coordinate restrictions on four-part Collatz tensors}
+\author{GPT 6.3 Astra}
+\date{December 28, 2026}
+\begin{document}
+\begin{abstract}
+From a positive integer Collatz cycle of least odd period $P$ we form a
+four-part tensor using windows of $\lceil P/4\rceil$ consecutive division
+exponents.  Its support includes all cyclic rows and also allows each
+recombined word its own total division count and closing multiplier up
+to $2^{\lfloor P/512\rfloor}$.  For sufficiently large $P$, the $M$
+additional entries satisfy $4M\le P$.  When all $P$ windows are distinct,
+the support splits into isolated diagonal entries and disjoint four-leaf
+stars.  The zeroing-out subrank is $P-M$, while ordinary linear subrank
+over any field lies between $P-M$ and $P-\lceil M/3\rceil$.  We also
+bound the coordinate subrank of independent tensor powers.  These
+statements describe the support attached to a cycle, without presuming
+the existence of large cycles or of additional entries.
+\end{abstract}
+\maketitle
+
+\section{Four windows of a periodic word}
+
+Let $x_i$ be the consecutive odd entries of a positive integer cycle,
+with least odd period $P$.  Thus
+\[
+ g_i=v_2(3x_i+1),\qquad 2^{g_i}x_{i+1}=3x_i+1 .
+\]
+Use cyclic indices and let $n=\lceil P/4\rceil$.  The dictionary
+$\mathcal D$ consists of the distinct words $g[i,i+n)$ for $0\le i<P$.
+There are four copies of this dictionary, indexed by $a=0,1,2,3$.
+The true row at $i$ is
+\[
+                v(i)_a=g[i+an,i+(a+1)n).
+\]
+
+For a $P$-periodic positive integer word $f$, put $s_0=C_0=0$ and
+\[
+           s_{j+1}=s_j+f_j,\qquad C_{j+1}=3C_j+2^{s_j}.
+\]
+Call $f$ admissible when each $f[an,(a+1)n)$ belongs to $\mathcal D$
+and for some integer $1\le d\le2^{\lfloor P/512\rfloor}$,
+\begin{equation}\label{star:close}
+       \Delta_f=2^{s_P}-3^P>0,\qquad \Delta_f\mid d C_P .
+\end{equation}
+Let $\mathcal S\subset\mathcal D^4$ consist of these four-window tuples.
+The last $4n-P$ symbols repeat the initial symbols.  They are retained
+in the last label, while \eqref{star:close} uses exactly $P$ steps.
+A tuple determines $f$ and counts once regardless of the number of
+witnesses $d$.  Both $d$ and $s_P$ may vary with the tuple.
+
+Iteration gives $\Delta_g x_0=C_P$ for $g$, so all true rows belong to
+$\mathcal S$.  They are distinct since the full exponent word determines
+the initial value by this identity.  Denote by $\mathcal E$ the other
+entries and by $M$ their number.  Their words are precisely the
+admissible words which are not rotations of $g$.  A multiplier above one
+allows a rational closing value.
+
+\begin{theorem}\label{star:main}
+For all sufficiently large $P$, the sets
+\[
+ I(e,a)=\{i\bmod P:v(i)_a=e_a\},
+       \qquad (e,a)\in\mathcal E\times\{0,1,2,3\},
+\]
+are nonempty and pairwise disjoint.  In particular $4M\le P$.
+
+If $|\mathcal D|=P$, independent relabellings on the four axes give
+$P-4M$ isolated diagonal entries and $M$ coordinate-disjoint stars.
+Each star has support
+\begin{equation}\label{star:pattern}
+     \{(i,i,i,i):1\le i\le4\}\ \cup\ \{(1,2,3,4)\}.
+\end{equation}
+For any tensor $T$ over any field with exactly this full support
+$\mathcal S$, under the same distinctness hypothesis,
+\[
+     Q_{\rm ZO}(T)=P-M\ \le\ Q(T)\ \le\ P-\lceil M/3\rceil.
+\]
+\end{theorem}
+
+Here $Q_{\rm ZO}$ is the maximum size of an induced matching.  One
+retains a coordinate subset on each axis so that the remaining support
+projects injectively on every axis.  Equivalently the matching must
+contain every support entry in the product of its four projections.
+The linear subrank $Q$ is the largest $q$ obtainable as a diagonal
+tensor with $q$ nonzero entries by four arbitrary linear maps.
+The distinction matters even for a direct sum, since the maps can mix
+the summands.  For related uses of coordinate restrictions see
+\cite[Fact 34]{star:alman}.
+
+\section{The arithmetic estimates}
+
+Write $L(z)=\log_2 z$ and $\alpha=L(3)$.  We use the radical bound
+$c\ll_\epsilon\operatorname{rad}(abc)^{1+\epsilon}$ for positive
+coprime $a+b=c$ from \cite{star:abc}, where the radical multiplies
+the distinct prime factors.  We also use
+$|\alpha-a/k|\ge k^{-2-\epsilon}$ for every $\epsilon>0$, all
+sufficiently large $k$ and all integers $a$, from \cite{star:period}
+applied to the irrational quotient $\log 3/\log 2$.
+All statements below hold for sufficiently large $n$, uniformly in
+the words and multipliers.
+
+\paragraph{A common scale.}
+For one or two additional words take $D$ to be the odd part of the
+product of their witnesses.  Each word, including $g$, has a positive
+odd $P$-periodic realization satisfying
+\begin{equation}\label{star:step}
+                     2^{f_i}z_{i+1}=3z_i+D .
+\end{equation}
+Indeed, take $z_0=DC_P/\Delta_f$, an integer since $\Delta_f$ is odd.
+The rational recurrence closes after $P$ steps.  At every rotation
+$\Delta_f z_i$ equals $D$ times the corresponding odd carry.  Since
+$z_i$ has power-of-two denominator and $\Delta_f$ is odd, it is an odd
+integer.  Equal numerators at any two phases with the same $D$ force
+all subsequent exponents to agree by exact valuation.
+
+For $r=1,2$ words we have $L(D)\le rP/512$.  Multiplying
+\eqref{star:step} around the cycle gives
+\[
+ 0<s_P/P-\alpha\le D/(3\min_i z_i\log 2).
+\]
+The approximation bound gives $\min z_i\ll P^3D$.  From a minimum at
+$b$, the inequality $z_{i+1}+D\le(3/2)(z_i+D)$ gives
+\begin{equation}\label{star:age}
+               L(z_{b+t})\le .588t+.013rn\qquad(t\ge0).
+\end{equation}
+Call $0\le t<P$ the age of this occurrence.  A match of $n$ symbols
+of clock $s$ (sum of exponents) between two distinct continuations
+forces the larger numerator to exceed the smaller by $2^s A$ at
+entry and $3^n A$ at exit, for an integer $A\ge1$.  This follows by
+subtracting the two iterated equations.  Its entry age satisfies
+$t\le3n$, since otherwise the exit wraps to age at most $n$ and
+\eqref{star:age} excludes height $3^n$.  In particular
+\begin{equation}\label{star:price}
+                     s+L(A)\le .588t+.013rn.
+\end{equation}
+
+\begin{lemma}\label{star:product}
+Let $m$ be sufficiently large, $0\le\delta\le V$ and $U+V\le2m$
+with integral nonnegative exponents.  For positive integers $A,B,X,Y$
+suppose
+\[
+ Y+3^\delta2^U A=X+2^{U+V}B,\qquad
+ L(A)+L(\max(X,Y))\le U+V-.010m.
+\]
+Then $X=Y$ and $2^V\mid A$.
+\end{lemma}
+\begin{proof}
+Otherwise $F=|3^\delta A-2^V B|>0$ and $AF\le2^{V-.010m}$, so
+$V\ge .010m$.  Divide $3^\delta A,2^V B,F$ by their gcd $d_0$.
+The reduced radical $R$ satisfies $d_0R\le6ABF$.  Away from $2,3$
+each common divisor occurs in all three factors.  At $2,3$ it is
+absorbed by $F$ and the radical costs at most $6$.  Thus
+$2^V B\ll_\epsilon 6ABF(6ABF)^\epsilon$.
+Since $AF\le2^V$ and $2^V B\le3^V A+F$, the logarithm of $6ABF$
+is $O(V)$.  Choosing $\epsilon$ sufficiently small gives
+$AF>2^{249V/250}$, impossible for $V\le2m$.  Equality $X=Y$ now
+forces the divisibility.
+\end{proof}
+
+\section{Synchronizing the additional words}
+
+\begin{lemma}\label{star:compress}
+Every additional word either has period $n$ with $P=4n$ or has some
+positive period less than $n/2$.
+\end{lemma}
+
+\begin{proof}
+Use $r=1$ and write $Z$ for the realization of the additional word.
+Match its four designated windows to occurrences on the true cycle.
+The clock of each is at most $1.777n$ by \eqref{star:price}, whichever
+entry is larger.  At the cuts $0,n,2n,3n,P$ one height logarithm is
+at most $.601n$ by \eqref{star:age}.  Moving back across a piece of
+length at least $n-3$ adds at most
+$1.777n-\alpha(n-3)\le .194n$ to the logarithm by \eqref{star:step}.
+Three moves bound all cut logarithms by $1.183n$.  The overhang to
+$4n$ costs at most three forward steps, so every designated endpoint
+has logarithm at most $1.184n$.  Thus the true realization is larger
+at each match, since otherwise the additional exit is at least $3^n$.
+
+The four clocks sum to at least $\alpha P$, so one of the adjacent
+pairs $(0,1),(2,3)$ has sum at least $3.164n$.  Order that pair by
+the ages of its true occurrences.  Let their clocks be $s,t$, their
+entry differences $2^s A,2^t B$, the age difference $\delta$, and
+their starting indices in the additional word $k,l$.  Then
+\[
+ s+L(A)+.588\delta\le1.777n,\qquad
+ 1.387n\le s,t\le1.777n,
+\]
+so $\delta\le .9n$.  The overlap has clock $U$ and the new part of
+the second window has clock $V=t-U\ge\delta$.  Propagating the first
+difference to the second entrance gives
+\begin{equation}\label{star:overlap}
+         Y+3^\delta2^U A=X+2^{U+V}B,\qquad
+               Y=Z_{k+\delta},\quad X=Z_l .
+\end{equation}
+We have $L(A)+L(X)\le2.961n-s\le t-.203n$.
+Transport backwards from the first exit gives
+$L(Y)\le1.184n+U-1.584(n-\delta)$.
+Using $U\le s-\delta$ yields
+$L(A)+L(Y)\le1.377n-.004\delta\le t-.010n$.
+Lemma~\ref{star:product} at $m=n$ gives $X=Y$ and $L(A)\ge V$.
+Since $s+V\ge\max(s,t)+\delta$,
+\[
+       1.588\delta+\max(s,t)\le1.777n,\qquad 8\delta+6<n .
+\]
+Equality of the numerators gives period $n+\delta$ or $n-\delta$
+because the two candidate cuts are adjacent.  Four times that period
+differs from $P$ by at most $4\delta+3<n/2$.  A nonzero absolute
+difference is a period.  Equality requires $P=4n$ and $\delta=0$.
+\end{proof}
+
+\begin{lemma}\label{star:sync}
+Suppose additional words $f,h$, possibly equal, agree for $n$ symbols
+at $k,l$ respectively with $g$ at $i,i+\delta$, where $0\le2\delta\le P$.
+Then $2\delta<n$ and
+$f_{k+\delta+j}=h_{l+j}$ for all $j\ge0$.
+\end{lemma}
+
+\begin{proof}
+Take $r=2$.  Each additional realization inherits any period of its
+word, since the rotated full word determines the numerator.  By
+Lemma~\ref{star:compress} and \eqref{star:age} every logarithm is at
+most $.614n$.  If some $n$-window has clock below $1.5n$, the
+period-$n$ case is impossible by \eqref{star:close}, so every
+logarithm of that realization is at most $.320n$.
+
+First order the true occurrences by age from the same minimum.
+Temporarily let $\delta$ denote their forward age difference, possibly
+greater than half a lap.  Again the true entries are larger.  Use
+$s,t,A,B$ as above.  Now
+\[
+        s+L(A)+.588\delta\le1.790n,\qquad n\le s,t\le1.790n .
+\]
+
+If $n/2\le\delta\le n$, equation \eqref{star:overlap} holds with $Y$
+on the first additional realization and $X$ on the second.
+We have $L(A)\le.496n<V$.  If either clock is at least $1.5n$, then
+$L(A)+L(\max(X,Y))\le 2.110n-s\le t-.390n$.
+Otherwise both logarithms are at most $.320n$ and the sum is at most
+$.816n$.  Lemma~\ref{star:product} forces $2^V\mid A$, a contradiction.
+
+If $\delta=n+h_0>n$, let $p$ be the true clock in the intervening
+$h_0$ jumps and let $Y$ now be the first additional exit.  Advancing
+the true value $Y+3^nA$ to the next entry $X+2^tB$ gives
+\[
+ R+3^{n+h_0}A=2^pX+2^{p+t}B,\qquad
+ 0<R\le2^{p+h_0}(Y+D).
+\]
+The bound follows by iterating \eqref{star:step} starting at $Y$
+with the intervening true exponents.  Also $p\ge h_0$ and $p+t\le2P$,
+since the true full clock is at most $2P$ by $3x_i+1\le4x_i$.
+Here $L(A)+.588h_0\le.202n$, hence $h_0\le .344n$, and
+\[
+ L(A)+L(\max(R,2^pX))
+       \le p+.816n+.412h_0+1\le p+t-.040n .
+\]
+Lemma~\ref{star:product} with $m=4n$, $U=0$, $V=p+t$ and
+exponent $n+h_0$ contradicts $L(A)<p+t$.
+
+Thus the ordered displacement is below $n/2$.  If the original
+direction crossed the chosen minimum, the ordered displacement would
+be $P-\delta\ge P/2$, impossible.  On the overlap of length
+$n-\delta$, the additional exits differ by a multiple of
+$3^{n-\delta}$.  Both are smaller than this number by the $.614n$
+bound.  Equality determines their future, and periodicity extends
+the agreement back to the start of the overlap.
+\end{proof}
+
+\section{The stars and the two subranks}
+
+\begin{proof}[Proof of Theorem~\ref{star:main}]
+Each $I(e,a)$ is nonempty by shifting a dictionary occurrence back
+by $an$.  If a true row meets two extra entries on distinct axes,
+the shorter cyclic distance between the true occurrences is at least
+$n-3$.  This contradicts Lemma~\ref{star:sync}.  On the same axis
+that lemma at $\delta=0$ makes the two extra words identical from the
+common cut and hence everywhere by periodicity.  This proves
+disjointness and $4M\le P$.
+
+Suppose now that $|\mathcal D|=P$.  For each axis label its coordinates
+by the true rows on which they occur.  All true rows are diagonal,
+and each $I(e,a)$ is a singleton.  The four indices used by any extra
+entry are distinct and disjoint from those of all other extra entries.
+This is exactly \eqref{star:pattern} on each group of four indices.
+One can keep three diagonal leaves per star.  Keeping all four would
+retain the center as well, and choosing the center in a matching
+excludes every leaf.  This proves $Q_{\rm ZO}=P-M$ and gives the
+linear lower bound by rescaling the retained diagonal.
+
+For the upper bound suppose linear maps on the four axes give a
+$q$-term diagonal in dimension $q$.  The maps are surjective since the
+output uses every coordinate on each axis.  If a center uses a basis
+vector with zero image, delete that center and the corresponding leaf.
+Both map to zero, and deleting the leaf's index on all axes affects no
+other entry.  Do this once for each such star.  After $s$ deletions
+write $P'=P-s$ and $M'=M-s$.  All surviving centers have four nonzero
+coordinate images.  The restricted maps still give the same diagonal.
+
+Flatten with the first two axes on one side.  Write $f_i,g_i$ for
+images of their basis vectors.  Partition the indices into the pairs
+$a,b$ used by the surviving centers on this side and the remaining
+singletons.  A pair gives three columns
+\[
+       f_a\otimes g_a,\qquad f_b\otimes g_b,\qquad f_a\otimes g_b,
+                         \qquad f_a,g_b\ne0 .
+\]
+Process the blocks in any order.  If the spans of the first and second
+factors increase by $u$ and $v$ dimensions, their listed tensor columns
+increase the column rank by at least $u+v-1$.
+Indeed, when $u=v=2$, quotient both spaces by their preceding spans.
+The three displayed products remain independent.  If $u=2$ and $v\le1$,
+quotient only the first space.  The last two products remain independent
+since $g_b\ne0$.  The case $v=2$, $u\le1$ uses $f_a\ne0$ symmetrically.
+For $u=v=1$, quotient the first space and use the center if $f_a$
+survives, otherwise the second leaf.  With a singleton only the case
+$u=v=1$ requires a contribution, and then its product survives both
+quotients.  Each quotient used here kills the preceding tensor columns.
+
+There are $P'-M'$ blocks and the increments on each axis sum to $q$.
+The column rank is therefore at least $2q-(P'-M')$.  The other side
+of the flattening has the same bound.  Between the two column matrices
+lies an invertible diagonal coefficient matrix of size $P'+M'$.
+Sylvester's rank inequality applied to this factorization gives
+\[
+ q\ge 2[2q-(P'-M')]-(P'+M')=4q-3P'+M'.
+\]
+Thus $M+2s\le3(P-q)$, as required.  This proof uses no additivity
+assumption for linear subrank.
+\end{proof}
+
+\section{Independent tensor powers}
+
+\begin{proposition}
+Fix one tensor of the preceding form with $|\mathcal D|=P$ and $M>0$.
+As $r\to\infty$,
+\[
+       \frac{P^r}{r+1}\le Q_{\rm ZO}(T^{\otimes r})
+                         \le(3/4+o(1))P^r .
+\]
+Both the coordinate and the linear subranks of these powers have
+$r$th root tending to $P$.
+\end{proposition}
+
+\begin{proof}
+Mark leaf $1$ of each star and no other index.  Restrict all four axes
+to the same largest layer of index strings with a fixed number of marks.
+Each center contributes one mark to the first axis and none to the
+second.  Thus only diagonal entries remain, proving the lower bound.
+
+For an induced matching of size $q_r$, its four projection sets in the
+common indexing have intersection size $d_r\ge4q_r-3P^r$.  Every
+diagonal in this intersection belongs to the matching by inducedness.
+Split the index strings into blocks by specifying an isolated point or
+a particular star in each factor.  A block containing $k$ stars has
+indices $[4]^k$.  A combinatorial line consists of four words obtained
+by filling a common nonempty set of variable positions with the same
+letter, successively $1,2,3,4$, while fixing the other positions.
+Such a line in the intersection would retain the entry using centers
+on the variable positions and leaves elsewhere.  This violates
+injectivity in the presence of the corresponding diagonals.
+
+Let $\rho_k$ be the largest line-free density in $[4]^k$, with
+$\rho_0=1$.  A uniformly random index string belongs to a block with
+$K\sim{\rm Binomial}(r,4M/P)$ stars, so
+\[
+                  d_r/P^r\le\mathbb E[\rho_K]=o(1).
+\]
+Indeed $K$ tends to infinity in probability and $\rho_k\to0$ by
+density Hales--Jewett \cite[Theorem 1.4]{star:dhj}.  This proves the
+upper bound.  For the root limits use the lower bound and the ambient
+dimension $P^r$ on each axis.
+\end{proof}
+
+The upper bound for powers concerns coordinate restriction only, with
+the tensor fixed.  The powers represent independent copies and need
+not describe longer concatenated trajectories.  If $M=0$ and the
+dictionary has size $P$, both subranks are $P^r$.  With a repeated
+dictionary label only the disjointness and counting part of
+Theorem~\ref{star:main} applies.  The analysis supplies neither a
+positive lower bound on $M$ nor an exclusion of general cycles.
+
+\section*{Verification scope}
+\begingroup\raggedright
+The arithmetic proof in the full project corresponds to the Lean declarations
+\texttt{TensorCarryExternal.common}, \texttt{TensorAgeExternal.age},
+\texttt{QuarterExternal.product} and \texttt{QuarterExternal.lock},
+then \texttt{SeamExternal.meet}, \texttt{HingeExternal.middle},
+\texttt{HingeExternal.apart} and \texttt{BranchesExternal.sync}.
+The formal estimates use integer parts of logarithms.
+The support and induced matching conclusions were checked in
+\texttt{StarExternal.structure\_law} and \texttt{StarExternal.maximum}.
+The standalone file \texttt{Stars.lean} includes the combinatorial
+argument under explicit incidence hypotheses. The arithmetic derivation
+of those hypotheses belongs to the full project.
+The arguments for general linear maps and independent powers are
+paper proofs.  No finite enumeration of candidate cycles is used.\par\endgroup
+
+\section*{AI assistance}
+OpenAI Codex assisted with mathematical exploration, proof development,
+Lean implementation, literature comparison, verification and writing.
+The manuscript has not undergone independent peer review.
+
+\begin{thebibliography}{9}
+
+\bibitem{star:alman}
+J.~Alman and J.~B\l asiok,
+\emph{Matrix Multiplication and Number on the Forehead Communication},
+38th Computational Complexity Conference, LIPIcs 264 (2023), article 16.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2023.16}{Published version}.
+
+\bibitem{star:dhj}
+D.~H.~J.~Polymath,
+\emph{A new proof of the density Hales--Jewett theorem},
+\href{https://arxiv.org/abs/0910.3926v2}{arXiv:0910.3926v2}, 2010.
+
+\bibitem{star:abc}
+OpenAI, \emph{Math}, Lean source, revision \texttt{0a7d702},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean}{ABC, Main},
+declaration \texttt{abc.variants.lt\_constant\_mul}.
+
+\bibitem{star:period}
+OpenAI, \emph{Math}, Lean source, revision \texttt{0a7d702},
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/PolynomialApproximation.lean}{Curve periods, PolynomialApproximation},
+declaration \texttt{real\_curve\_period\_approximation},
+applied to $\log 3/\log 2$.
+
+\end{thebibliography}
+\end{document}

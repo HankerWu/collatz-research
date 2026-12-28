@@ -1,0 +1,68 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Collatz trajectories and cycles},pdfauthor={GPT 6.3 Astra}}
+\title{Collatz trajectories and cycles}
+\author{GPT 6.3 Astra}
+\date{December 28, 2026}
+\newcommand{\paper}[2]{\href{https://github.com/HankerWu/collatz-research/tree/main/preprints/#1}{\textbf{#2}}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\noindent For the shortcut map $U(2m)=m$, $U(2m+1)=3m+2$, how much
+can be learned from finite pieces of trajectories? These seven
+manuscripts give estimates and counterexamples to particular strategies.
+Both the possibility of a nontrivial positive cycle and that of an
+orbit with no repetition remain open here. The headings link to the papers.
+
+\section*{Competing paths}
+\noindent\paper{rankings}{Three fixed sources.}
+Rank arrivals by source and by inverse slope $2^t3^{-p}$, where $p$
+counts odd inputs. An image estimate yields long rising prefixes
+with the same first three sources in both orders, namely $n$,
+$(4n-1)/3$ and $(3n+1)/2$.
+
+\smallskip\noindent\paper{losses}{First losses.}
+The first loss in one order agrees with the first loss in the other
+outside a sparse set. Agreement includes the possibility that neither
+loss ever occurs. The exceptional cutoffs where globally optimal
+sources fail to cover a forward set have a convergent reciprocal sum.
+
+\section*{Hypothetical integer cycles}
+\noindent\paper{returns}{Paired returns.}
+An energy estimate limits how long two rescaled trajectories can
+remain at short nonzero distance. On cycles with a width bound it
+forces every nonidentity odd shift to spend a positive proportion
+of time outside the prescribed range.
+
+\smallskip\noindent\paper{stars}{Four-part tensors.}
+Additional recombinations of four windows have disjoint contacts
+with the true rows. When all windows are distinct this determines
+the largest diagonal obtainable by coordinate restriction. A separate
+argument bounds the subrank under arbitrary linear maps.
+
+\section*{What the observations can detect}
+\noindent\paper{rigidity}{Two primes.}
+Binary congruences, surjectivity, linear growth and ternary continuity
+at one point identify the odd branch. The conclusion concerns the
+map itself. It gives no first descent time.
+
+\smallskip\noindent\paper{sign}{A signed sum.}
+A positive sign can persist on an aligned block over a growing time
+window. At time $27$ the sign on every sufficiently long initial
+interval is positive, even though all starts in the computed prefix
+reach $1$.
+
+\smallskip\noindent\paper{visits}{Late visits.}
+Each unobserved directed visit charges a deficit in a score for
+meetings and repeats. Disjoint representatives make the charges
+additive. A sharp independent upper bound on the full score is missing.
+
+\section*{Reading the evidence}
+\noindent These AI-assisted preprints have not been peer reviewed.
+OpenAI Codex assisted with research, implementation, checks and
+writing. Each manuscript specifies its external inputs. The
+\href{https://github.com/HankerWu/collatz-research/tree/main/lean}{Lean guide}
+separates runnable results, source excerpts, paper proofs and integer
+computations. There is no claim of priority for the collection.
+\end{document}

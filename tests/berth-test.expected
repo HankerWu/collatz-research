@@ -1,0 +1,13 @@
+PASS d=64 odd v=1..255: all reach 1, max first time=81, max first odd count=46, all z0=1
+  min q_d=83076749736557242056487941267521536/3433683820292512484657849089281 > 3
+  sum 9/q_d^2=57041792151652395351885409536686296063952553087476391679816172382312076617/948568795032094272909893509191171341133987714380927500611236528192824358010355712 < 1/10000000
+  total <= small sum + 12/85 < 1/4
+PASS independent small-depth samples: every x=1..816 reaches 1
+PASS n=31 k=5 d=1 days=1..5 both lists: bounded=[31, 41, 47] unrestricted=[27, 31, 41]; final target=242 deep with L<=3: 4
+  lowest deep L=8/9 x=27 t=8 p=7; v=1 z0=1 e=0
+PASS n=43 k=2 d=1 days=1..2 both lists: bounded=[43, 57, 65] unrestricted=[43, 57, 65]; final target=98 deep with L<=3: 0
+PASS n=55 k=3 d=3 days=1..3 both lists: bounded=[55, 73, 83] unrestricted=[55, 73, 83]; final target=188 deep with L<=3: 0
+PASS n=79 k=4 d=1 days=1..4 both lists: bounded=[79, 105, 119] unrestricted=[79, 105, 119]; final target=404 deep with L<=3: 1
+  lowest deep L=64/27 x=187 t=10 p=7; v=3 z0=5 e=2
+PASS n=271 k=4 d=3 days=1..4 both lists: bounded=[271, 361, 407] unrestricted=[271, 361, 379]; final target=1376 deep with L<=3: 10
+  lowest deep L=1024/729 x=379 t=14 p=10; v=1 z0=1 e=0
